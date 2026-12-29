@@ -6,12 +6,18 @@ I code it, I draw it, I make it move. The guy jumping on the front page is a car
 
 **Live site:** coming soon
 
-## What's inside
+## Pages
 
-- **18 projects** in code and design, each with its own page: what you see and how it works
-- **5 small demos** you can play with in the browser
-- **5 edited videos**, shown as stills that cut from one to the next
-- **A cartoon me** in eight poses, who greets you by name at the bottom of the page
+| Page | What's there |
+| ------ | ------ |
+| `/` | The short version |
+| `/work` | 18 projects with a filter, each with its own page, and stills from 5 video edits |
+| `/capabilities` | What I make, with projects that show it |
+| `/about` | My story, tools, hobbies and my cat |
+| `/labs` | 5 small demos you can play with |
+| `/inquire` | A letter in four steps. It opens your own mail app, nothing is stored |
+
+While a page loads, I chase my cat across the screen.
 
 ## The demos
 
@@ -55,7 +61,7 @@ Then open http://localhost:3000.
 
 ```
 art/                    original pictures
-public/                 fonts, icons, resized pictures and the two character loops
+public/                 fonts, icons, resized pictures and the character loops
 scripts/images.mjs      picture resizing
 src/
   app/                  pages, styles, sitemap and 404
@@ -66,6 +72,8 @@ src/
 ```
 
 **To change a text or add a project,** edit `src/data/site.ts`.
+
+**To add my cat's name or the Spotify logo,** fill in `offline` in the same file.
 
 **To add a picture,** put a PNG in `art/work/`, run `npm run images`, then use its file name in `site.ts`.
 

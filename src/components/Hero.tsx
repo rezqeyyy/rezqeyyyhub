@@ -30,14 +30,14 @@ export function Hero() {
         </h1>
         <p className="hero__intro">From Jakarta<Stamp name="ball" />, studying in Malaysia<Stamp name="pin" />. I build apps, train AI models<Stamp name="spark" /> and cut video<Stamp name="play" />.</p>
         <div className="row">
-          <a className="btn btn--full" href="#work"><span className="roll"><span>See my work</span><span aria-hidden="true">See my work</span></span><Arrow /></a>
-          <Tile href="#demos">Play with a demo</Tile>
+          <a className="btn btn--full" href="/work/"><span className="roll"><span>See my work</span><span aria-hidden="true">See my work</span></span><Arrow /></a>
+          <Tile href="/labs/">Play with a demo</Tile>
         </div>
       </div>
       <div className="hero__fig" data-depth="14"><Actor name="hero" eager alt="A 3D cartoon of Asan jumping: black swept-back hair, sunglasses on his head, white shirt, flying yellow tie" sizes="(max-width: 767px) 100vw, 54vw" /></div>
       <div className="prop prop--cup" data-depth="34"><Pic name="prop-cup" alt="" sizes="16vw" /></div>
       <div className="prop prop--pencil" data-depth="-18"><Pic name="prop-pencil" alt="" sizes="12vw" /></div>
-      <a className="badge" href="#contact" aria-label="Open to internships ✳ AI and software ✳">
+      <a className="badge" href="/inquire/" aria-label="Open to internships ✳ AI and software ✳">
         <svg viewBox="0 0 200 200" aria-hidden="true">
           <defs><path id="ring" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0" /></defs>
           <g className="badge__ring"><text><textPath href="#ring" textLength="494">Open to internships ✳ AI and software ✳ </textPath></text></g>

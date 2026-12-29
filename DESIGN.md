@@ -9,3 +9,8 @@
 **Type.** Plus Jakarta Sans, a typeface first made for the city of Jakarta.
 **Phones.** Nothing is pinned, scrolling is native, the rows of covers can be swiped.
 **Reduced motion.** Still pictures, no flying words. There is also a pause button on the first screen.
+
+**Pages.** Home is the short version. Work, Capabilities, About, Labs and Inquire hold the rest.
+**Loading.** Asan chases his own cat, an orange and white one with curled ears. The bar follows fonts, pictures and the page itself, at most 2.4 seconds. Between pages the same chase crosses a yellow curtain.
+**Menu.** Twelve pictures of his face, from looking up to looking down. He turns to the line you point at.
+**Hobbies.** Games are named in text only: no game art or logos. The Spotify button has a slot for the official logo (`offline.spotify.logo`).

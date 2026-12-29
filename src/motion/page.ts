@@ -109,22 +109,15 @@ function reels() {
   return () => { gsap.ticker.remove(tick); io.disconnect(); btn.removeEventListener('click', press); };
 }
 
-function current() {
-  const links = [...document.querySelectorAll<HTMLElement>('[data-nav]')];
-  const set = (id: string | null) => links.forEach((l) => (l.dataset.nav === id ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
-  set(document.querySelector('.case') ? 'work' : null); // case pages belong to Work
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) set(e.target.id);
-    else if (links.some((l) => l.dataset.nav === e.target.id && l.hasAttribute('aria-current'))) set(null);
-  }), { rootMargin: '-50% 0px -49% 0px' });
-  document.querySelectorAll('.band[id]').forEach((s) => io.observe(s));
-  return () => io.disconnect();
+function current() { // project pages belong to Work
+  const page = document.querySelector<HTMLElement>('main')?.dataset.page, id = document.querySelector('.case') ? 'work' : page;
+  document.querySelectorAll<HTMLElement>('[data-nav]').forEach((l) => (l.dataset.nav === id ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current')));
 }
 
 export function closeMenu(focus = false) {
   const menu = document.getElementById('menu')!, btn = document.querySelector<HTMLButtonElement>('.top__menu')!;
   if (menu.hidden) return;
-  menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); lenis?.start();
+  menu.hidden = true; dispatchEvent(new Event('menu-close')); document.documentElement.classList.remove('menu-on'); btn.setAttribute('aria-expanded', 'false'); lenis?.start();
   document.documentElement.style.overflow = '';
   if (focus) btn.focus();
 }
@@ -137,9 +130,13 @@ function shell() { // once: header and footer survive navigation
   const menu = document.getElementById('menu')!, btn = document.querySelector<HTMLButtonElement>('.top__menu')!;
   btn.addEventListener('click', () => {
     if (!menu.hidden) return closeMenu();
-    menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); lenis?.stop();
+    menu.hidden = false; dispatchEvent(new Event('menu-open')); document.documentElement.classList.add('menu-on'); btn.setAttribute('aria-expanded', 'true'); lenis?.stop();
     document.documentElement.style.overflow = 'clip';
-    if (!reduced()) gsap.fromTo(menu.children, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, stagger: 0.05, ease: 'power3.out', clearProps: 'clipPath' });
+    if (!reduced()) {
+      gsap.fromTo(menu, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power3.inOut', clearProps: 'clipPath' });
+      gsap.fromTo('.menu__list a', { yPercent: 110 }, { yPercent: 0, duration: 0.7, stagger: 0.05, delay: 0.2, ease: 'power3.out', clearProps: 'transform' });
+      gsap.fromTo('.menu__face', { yPercent: 40 }, { yPercent: 0, duration: 0.8, delay: 0.15, ease: 'back.out(1.3)', clearProps: 'transform' });
+    }
   });
   addEventListener('keydown', (e) => {
     if (menu.hidden) return;

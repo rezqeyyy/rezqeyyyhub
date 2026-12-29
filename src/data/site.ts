@@ -265,15 +265,37 @@ export const videos = [
   { id: 'f1', stills: 3, title: 'F1 council opener', text: 'One minute of cut race footage with a voiceover, to open the F1 council at JMUN.', alt: 'On-board view from a race car at the start' },
 ];
 
-export const about = {
-  bio: [
-    'I’m from Jakarta and I study in two places at once: informatics at Politeknik Negeri Jakarta and computer science at Management and Science University in Malaysia.',
-    'The AI projects here each answer one question: is this picture real, where will the market open, is this back straight, is this customer about to leave?',
+export const pages: { id: string; label: string; stamp: Stamp; title: string; description: string }[] = [
+  { id: 'work', label: 'Work', stamp: 'burst', title: 'Work', description: 'Eighteen projects by Rizqi Asan Masika: mobile apps, web apps, AI models, app design and event graphics, plus five edited videos.' },
+  { id: 'capabilities', label: 'Capabilities', stamp: 'dots', title: 'Capabilities', description: 'What Rizqi Asan Masika makes: mobile apps, web apps, AI models, app design, brand graphics and video, each with projects that show it.' },
+  { id: 'about', label: 'About', stamp: 'spark', title: 'About', description: 'Rizqi Asan Masika is from Jakarta, studies informatics in Jakarta and Malaysia, and moved from comic posters to AI models.' },
+  { id: 'labs', label: 'Labs', stamp: 'pin', title: 'Labs', description: 'Five small demos you can play with: tampered pictures, a voting forest, a bending spine, customer churn and a pregnancy screening rule.' },
+  { id: 'inquire', label: 'Inquire', stamp: 'play', title: 'Inquire', description: 'Write to Rizqi Asan Masika about an internship, a project or a question. Four short steps, then your own mail app opens.' },
+];
+
+// Your cat's name goes in catName. Leave it empty and the page says "my cat".
+export const offline = {
+  catName: '',
+  games: [
+    { title: 'Valorant', text: 'A tactical shooter: five against five, and every angle counts.', stamp: 'ball' as Stamp },
+    { title: 'Ghost of Tsushima', text: 'A samurai adventure on an island where the wind shows you the way.', stamp: 'half' as Stamp },
   ],
-  facts: [
-    { head: 'Study', rows: [['Since 2023', 'Politeknik Negeri Jakarta, D4 Informatics Engineering'], ['Since 2023', 'Management and Science University, Bachelor of Computer Science']] },
-    { head: 'Work', rows: [['2025', 'Mobile developer'], ['2024', 'Freelance web and UI/UX designer'], ['2024', 'UI/UX designer'], ['2024', 'Campus web developer']] },
-    { head: 'Courses', rows: [['2025', 'MySkill, UI/UX Research and Design bootcamp'], ['2024', 'Bisa AI, Figma for mobile interfaces'], ['2024', 'SmartPath, web developer bootcamp: HTML, CSS, JavaScript, TypeScript, React, Node, databases, Git']] },
-    { head: 'Tools', rows: [['Code', 'Python, PHP, Laravel, JavaScript, Next.js, Flutter, Go'], ['Design', 'Figma, Illustrator'], ['Video', 'Premiere Pro']] },
+  spotify: { href: 'https://open.spotify.com/user/n8ipi2zxxbrrc49rphfkdjah4', logo: '' }, // logo: put the official Spotify logo in public/ and write its path here, like '/spotify.svg'
+};
+
+export const about = {
+  path: [
+    { year: '2022', title: 'It started with a comic', text: 'I drew the logo and the sponsorship proposal for the yearly event of my school, MAN 13 Jakarta. The hero was a wayang puppet.' },
+    { year: '2023', title: 'One film, two universities', text: 'My farewell film was shown at our graduation. The same year I began at Politeknik Negeri Jakarta and at Management and Science University in Malaysia.' },
+    { year: '2024', title: 'Websites for other people', text: 'I worked as a campus web developer, a UI/UX designer and a freelancer, and took two courses on the side.' },
+    { year: '2025', title: 'Apps with real users in mind', text: 'I worked as a mobile developer, helped build DeLISA for pregnant women in Depok and made the graphics for JMUN.' },
+    { year: '2026', title: 'Models', text: 'Real or AI, IHSG, Keeva and AppSco. AppSco is my thesis, and I showed it at the MSU iRex expo in December.' },
+  ],
+  study: [['Politeknik Negeri Jakarta', 'D4 Informatics Engineering, since 2023'], ['Management and Science University', 'Bachelor of Computer Science, since 2023']],
+  courses: [['MySkill, 2025', 'UI/UX Research and Design bootcamp'], ['Bisa AI, 2024', 'Figma for mobile interfaces'], ['SmartPath, 2024', 'Web developer bootcamp: React, Node, databases, Git']],
+  tools: [
+    { head: 'Apps and websites', list: ['Next.js', 'React', 'TypeScript', 'Flutter', 'Go', 'Laravel', 'PHP', 'PostgreSQL', 'Supabase'] },
+    { head: 'AI and data', list: ['Python', 'YOLOv8', 'EfficientNet', 'XGBoost', 'CatBoost', 'ONNX', 'FastAPI'] },
+    { head: 'Design and video', list: ['Figma', 'Illustrator', 'Premiere Pro'] },
   ],
 };

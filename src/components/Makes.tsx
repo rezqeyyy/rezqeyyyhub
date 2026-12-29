@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { makes } from '../data/site';
 import { Pic, Stamp, Tile } from './ui';
+import { wanted } from './Work';
 
 export function Makes() {
   const [on, setOn] = useState(0);
@@ -18,7 +19,7 @@ export function Makes() {
         <h3>{m.title}</h3>
         <p>{m.text}</p>
         <ul>{m.tools.map((t) => <li key={t}>{t}</li>)}</ul>
-        <Tile href={m.pick ? '#work' : '#video'} className="btn--ink" onClick={() => m.pick && dispatchEvent(new CustomEvent('pick', { detail: m.pick }))}>{m.go}</Tile>
+        <Tile href="/work/" className="btn--ink" onClick={() => { if (m.pick) wanted.pick = m.pick; }}>{m.go}</Tile>
         <Pic name={`asan-${m.pose}`} alt={m.alt} sizes="(max-width: 767px) 60vw, 26vw" />
       </div>
     </div>

@@ -22,7 +22,7 @@ export function Contact() {
         <p className="foot__open">I’m open to</p>
         <ul className="foot__chips"><li>AI internships</li><li>Software engineering internships</li><li>Good questions</li></ul>
         <label className="foot__name"><span>And you are?</span><input id="visitor" type="text" value={name} maxLength={14} autoComplete="given-name" autoCapitalize="words" spellCheck={false} onChange={(e) => setName(e.target.value)} /></label>
-        <div className="row"><Tile href={mail} className="btn--accent">Write to me</Tile><Tile onClick={copy}>{said}</Tile></div>
+        <div className="row"><Tile href="/inquire/" className="btn--accent">Write me a letter</Tile><Tile onClick={copy}>{said}</Tile></div>
       </div>
       <div className="foot__fig">
         <p className="bubble" aria-live="polite">Halo{nice ? `, ${nice}` : ''}!<Stamp name="spark" /></p>

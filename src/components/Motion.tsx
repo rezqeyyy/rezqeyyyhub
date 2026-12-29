@@ -1,11 +1,12 @@
 'use client';
-// Connects the motion code to the Next.js router. Internal links: a shape grows over the page,
-// the route changes underneath, then it closes. Back and forward skip it.
+// Connects the motion code to the Next.js router. Internal links: a curtain with the running Asan closes,
+// the route changes underneath, then it opens. Back and forward skip it.
 import { useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { mountPage, startScroll, toId, toTop, unmountPage } from '../motion/engine';
 import { closeMenu, startPage } from '../motion/page';
-import { cover, open } from '../motion/transition';
+import { cover, loader, nameOf, open } from '../motion/transition';
+import { titles } from '../data/titles';
 
 let started = false;
 
@@ -17,7 +18,7 @@ export function Motion() {
   useEffect(() => {
     if (started) return;
     started = true;
-    startScroll(); startPage(); mountPage();
+    startScroll(); startPage(); mountPage(); loader();
   }, []);
 
   useEffect(() => {
@@ -36,13 +37,13 @@ export function Motion() {
       if (going.current !== null) return;
       going.current = url.hash.slice(1);
       router.prefetch(url.pathname);
-      await cover(a.dataset.tone);
+      await cover(nameOf(url.pathname, titles));
       unmountPage();
       router.push(url.pathname + url.hash, { scroll: false });
     };
     const over = (e: PointerEvent) => {
       const raw = (e.target as Element).closest?.('a')?.getAttribute('href');
-      if (raw?.startsWith('/work/')) router.prefetch(raw);
+      if (raw?.startsWith('/')) router.prefetch(raw);
     };
     document.addEventListener('click', click);
     document.addEventListener('pointerover', over);

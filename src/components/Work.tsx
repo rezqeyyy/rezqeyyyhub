@@ -1,26 +1,20 @@
 'use client';
-// Two rows of covers that slide against each other while you scroll, then a filter and the full list.
+// Two rows of covers that slide against each other while you scroll, and the full grid with its filter.
 import { useEffect, useState } from 'react';
 import { groups, projects, type Pick } from '../data/site';
-import { Arrow, Cover } from './ui';
+import { Arrow, Cover, css } from './ui';
 
 const by = (slugs: string[]) => slugs.map((s) => projects.find((p) => p.slug === s)!);
 const ONE = by(['appsco', 'midsorathic', 'keeva', 'kopi-kap', 'real-or-ai', 'delisa']);
 const TWO = by(['ihsg', 'jmun', 'petopia', 'edunexa', 'canvas', 'ranu-charcoal', 'trash-tracker', 'mindful']);
 const FILTERS: [Pick, string][] = [['all', 'All'], ['ai', 'AI'], ['mobile', 'Mobile'], ['web', 'Web'], ['interface', 'App design'], ['graphics', 'Graphics']];
-const all = [...projects].sort((a, b) => Number(b.year ?? 0) - Number(a.year ?? 0));
+const FIRST = ['appsco', 'midsorathic', 'keeva', 'kopi-kap', 'real-or-ai', 'delisa', 'ihsg', 'jmun', 'canvas', 'petopia', 'mindful', 'trash-tracker', 'edunexa', 'ranu-charcoal', 'kaula-barber', 'echappee', 'sikompen', 'robbert'];
+const all = by(FIRST);
 
-export function Work() {
-  const [pick, setPick] = useState<Pick>('all');
-  useEffect(() => { // the buttons in "What I make" also set the filter
-    const set = (e: Event) => setPick((e as CustomEvent<Pick>).detail);
-    addEventListener('pick', set);
-    return () => removeEventListener('pick', set);
-  }, []);
-  const list = pick === 'all' ? all : all.filter((p) => groups[pick].includes(p.slug));
+export function Belts() {
   return (
     <>
-      {[ONE, TWO].map((row, r) => ( // the list below holds the same links, so these stay out of the tab order
+      {[ONE, TWO].map((row, r) => ( // the Work page holds the same links, so these stay out of the tab order
         <div className={`belt belt--${r}`} key={r} data-belt={r ? 1 : -1} aria-hidden="true">
           <div className="belt__in">
             {row.map((p) => (
@@ -32,17 +26,31 @@ export function Work() {
           </div>
         </div>
       ))}
-      <div className="wrap" id="projects">
-        <div className="filter" role="group" aria-label="Show projects">
-          {FILTERS.map(([k, label]) => <button key={k} type="button" className="chip" aria-pressed={pick === k} onClick={() => setPick(k)}>{label}<small>{k === 'all' ? all.length : groups[k].length}</small></button>)}
-        </div>
-        <p className="sr-only" aria-live="polite">{list.length} projects</p>
-        <ul className="list" key={pick}>
-          {list.map((p) => (
-            <li key={p.slug}><a href={`/work/${p.slug}/`}><strong>{p.title}</strong><span>{p.kind}</span><small>{p.year}</small><Arrow /><i aria-hidden="true"><Cover p={p} sizes="18vw" /></i></a></li>
-          ))}
-        </ul>
+    </>
+  );
+}
+
+/** Which filter to open the Work page with. Set by links elsewhere, read once. */
+export const wanted: { pick: Pick } = { pick: 'all' };
+
+export function WorkGrid() {
+  const [pick, setPick] = useState<Pick>('all');
+  useEffect(() => { setPick(wanted.pick); wanted.pick = 'all'; }, []);
+  const list = pick === 'all' ? all : all.filter((p) => groups[pick].includes(p.slug));
+  return (
+    <>
+      <div className="filter" role="group" aria-label="Show projects">
+        {FILTERS.map(([k, label]) => <button key={k} type="button" className="chip" aria-pressed={pick === k} onClick={() => setPick(k)}>{label}<small>{k === 'all' ? all.length : groups[k].length}</small></button>)}
       </div>
+      <p className="sr-only" aria-live="polite">{list.length} projects</p>
+      <ul className="grid" key={pick}>
+        {list.map((p, i) => (
+          <li key={p.slug} style={css({ '--i': i })}><a className="job" href={`/work/${p.slug}/`}>
+            <span className="job__pic"><Cover p={p} sizes="(max-width: 767px) 92vw, 48vw" eager={i < 2} /><span className="card__go"><Arrow /></span></span>
+            <span className="job__name"><strong>{p.title}</strong><small>{p.year}</small></span><span className="job__line">{p.line}</span>
+          </a></li>
+        ))}
+      </ul>
     </>
   );
 }
