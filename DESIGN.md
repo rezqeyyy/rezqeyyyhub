@@ -18,3 +18,21 @@
 **Music.** Fine Today and Karolina play in the official Spotify player (`Tunes.tsx`). Opening About starts one, the next visit starts the other. A round button stops it, and after that it stays off. Songs are never copied into this project.
 **Hands.** Four fingers and a thumb, three bones each, with palm pads and nails. He always holds things with a real grip, thumb on the other side.
 **One shape for every phone.** The petal between words is a glyph in `marks.woff2`. Star signs from the keyboard become emoji on an iPhone, so don't use them.
+
+## Notes for updating the site
+
+| Command | What it does |
+| ------ | ------ |
+| `npm run dev` | Starts it on your computer |
+| `npm run build` | Writes the finished site to `out/` |
+| `npm start` | Serves `out/` |
+| `npm run images` | Resizes the pictures in `art/` for the web |
+
+Where to change things:
+
+- Text, projects, clients, songs and links: `src/data/site.ts`
+- Client logos: put the file in `public/logo/` and write its file name next to the client's name in `site.ts`
+- Pictures: put a PNG in `art/work/`, run `npm run images`, then use its file name in `site.ts`
+- Pages and styles: `src/app/`
+- Sections and the five toys: `src/components/`
+- Movement: `src/motion/`

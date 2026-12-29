@@ -21,10 +21,10 @@ export function Hero() {
       <div className="hero__say">
         <p className="hero__name"><strong>{site.name}</strong> <span>Informatics student</span></p>
         <h1>
-          <span className="sr-only">I code it. I draw it. I make it move, work, think and talk.</span>
+          <span className="sr-only">I code it. I design it. I make it move, work, think and talk.</span>
           <span aria-hidden="true">
             <span className="l">I code it<b>.</b><Stamp name="square" /></span>
-            <span className="l">I draw it<b>.</b><Stamp name="burst" /></span>
+            <span className="l">I design it<b>.</b><Stamp name="burst" /></span>
             <span className="l">I make it <span className="swap" key={w}>{WORDS[w]}</span><b className="dot">.</b><Stamp name="play" /></span>
           </span>
         </h1>

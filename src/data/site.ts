@@ -179,7 +179,7 @@ export const projects: Project[] = [
   {
     slug: 'midsorathic', title: 'Midsorathic', tone: 'design', kind: 'Event identity', year: '2022',
     stack: 'Adobe Illustrator',
-    line: 'Logo and sponsorship proposal for the yearly school event of MAN 13 Jakarta, drawn as a comic book.',
+    line: 'Logo and sponsorship proposal for the yearly school event of MAN 13 Jakarta, laid out like a comic book.',
     front: 'The theme was Indonesian culture for a crowd that reads comics. So the hero on the cover is a wayang puppet, joints and rods included, standing in front of comic-book sun rays.',
     back: 'A sponsorship proposal is usually a dull document. This one has an issue number, a barcode and a cover you want to open, and every chapter inside keeps the same rays, lettering and batik clouds.',
     cover: { img: 'midsorathic-cover', alt: 'Midsorathic proposal cover: a wayang puppet on yellow comic rays', bg: '#c99a17' },
@@ -194,11 +194,11 @@ export const projects: Project[] = [
     slug: 'jmun', title: 'JMUN 2025', tone: 'design', kind: 'Conference graphics', year: '2025',
     stack: 'Social media, print',
     line: 'Posts, form headers and ID cards for the Jakarta International Model United Nations conference.',
-    front: 'The Sport for Development post is one drawing cut into three squares. On the feed they join up again. The ID cards carry the same pink and red, with the Monas skyline at the foot.',
+    front: 'The Sport for Development post is one wide design cut into three squares. On the feed they join up again. The ID cards carry the same pink and red, with the Monas skyline at the foot.',
     back: 'Committee, participants and delegates all wear the same card, so only the name block changes. The details go on the reverse.',
     cover: { img: 'jmun-sport', alt: 'JMUN post for the International Day of Sport for Development and Peace, with a runner on red', bg: '#d42a4a', pos: '0 50%' },
     media: [
-      { img: 'jmun-sport', alt: 'Three posts side by side forming one drawing with flags, a runner, a gymnast and a cyclist', caption: 'The three posts as they meet on the feed.', span: 6 },
+      { img: 'jmun-sport', alt: 'Three posts side by side forming one picture with flags, a runner, a gymnast and a cyclist', caption: 'The three posts as they meet on the feed.', span: 6 },
       { img: 'jmun-header', alt: 'Header for the chairs recruitment form', caption: 'Header for the chairs recruitment form.', span: 4 },
       { img: 'jmun-card', alt: 'Reverse of the ID card for conference details', caption: 'The reverse of the ID card.', span: 2 },
     ],
@@ -268,7 +268,7 @@ export const videos = [
 export const pages: { id: string; label: string; stamp: Stamp; title: string; description: string }[] = [
   { id: 'work', label: 'Work', stamp: 'burst', title: 'Work', description: 'Eighteen projects by Rizqi Asan Masika: mobile apps, web apps, AI models, app design and event graphics, plus five edited videos.' },
   { id: 'capabilities', label: 'Capabilities', stamp: 'dots', title: 'Capabilities', description: 'What Rizqi Asan Masika makes: mobile apps, web apps, AI models, app design, brand graphics and video, each with projects that show it.' },
-  { id: 'about', label: 'About', stamp: 'spark', title: 'About', description: 'Rizqi Asan Masika is from Jakarta, studies informatics in Jakarta and Malaysia, and moved from comic posters to AI models.' },
+  { id: 'about', label: 'About', stamp: 'spark', title: 'About', description: 'Rizqi Asan Masika is from Jakarta, studies informatics in Jakarta and Malaysia, and designs apps and graphics, writes code and trains AI models.' },
   { id: 'labs', label: 'Labs', stamp: 'pin', title: 'Labs', description: 'Five small demos you can play with: tampered pictures, a voting forest, a bending spine, customer churn and a pregnancy screening rule.' },
   { id: 'inquire', label: 'Inquire', stamp: 'play', title: 'Inquire', description: 'Write to Rizqi Asan Masika about an internship, a project or a question. Four short steps, then your own mail app opens.' },
 ];
@@ -296,7 +296,7 @@ export const clients: { name: string; logo: string; role: string; time: string; 
 
 export const about = {
   path: [
-    { year: '2022', title: 'It started with a comic', text: 'I drew the logo and the sponsorship proposal for the yearly event of my school, MAN 13 Jakarta. The hero was a wayang puppet.' },
+    { year: '2022', title: 'It started with a logo', text: 'I designed the logo and the sponsorship proposal for the yearly event of my school, MAN 13 Jakarta.' },
     { year: '2023', title: 'Goodbye school, hello campus', text: 'I made the farewell film for MAN 13 Jakarta, my high school, and it was shown at our graduation there. After that I started university, at Politeknik Negeri Jakarta and at Management and Science University in Malaysia.' },
     { year: '2024', title: 'Websites for other people', text: 'I worked as a campus web developer, a UI/UX designer and a freelancer, and took two courses on the side.' },
     { year: '2025', title: 'Apps with real users in mind', text: 'I worked as a mobile developer, helped build DeLISA for pregnant women in Depok and made the graphics for JMUN.' },

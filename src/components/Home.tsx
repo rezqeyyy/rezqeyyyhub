@@ -8,7 +8,7 @@ import { Belts } from './Work';
 // \uE000 is the petal shape in public/fonts/marks.woff2. An ordinary star sign turns into a green emoji on an iPhone.
 const WAVE = ['Mobile apps', 'Web apps', 'AI models', 'App design', 'Event graphics', 'Video'].map((w) => `${w} \uE000 `).join('');
 // Four parts. The ground changes colour with each of them.
-const SAY: (string | { s: StampName })[][] = [['I', 'draw', { s: 'burst' }, 'the', 'screen,'], ['then', 'I', 'write', { s: 'square' }, 'what', 'happens'], ['when', 'you', 'press', { s: 'play' }, 'it.']];
+const SAY: (string | { s: StampName })[][] = [['I', 'design', { s: 'burst' }, 'the', 'screen,'], ['then', 'I', 'write', { s: 'square' }, 'what', 'happens'], ['when', 'you', 'press', { s: 'play' }, 'it.']];
 const SOME = ['appsco', 'keeva', 'real-or-ai', 'delisa', 'midsorathic', 'ihsg'].map((x) => projects.find((p) => p.slug === x)!);
 const TOOLS = ['Python', 'Next.js', 'React', 'TypeScript', 'Flutter', 'Go', 'Laravel', 'PHP', 'PostgreSQL', 'FastAPI', 'XGBoost', 'YOLOv8', 'Figma', 'Illustrator', 'Premiere Pro'];
 
@@ -24,7 +24,7 @@ export function Home() {
 
       <section className="say" data-say aria-label="How I work">
         <div className="say__in">
-          <h2 className="sr-only">I draw the screen, then I write what happens when you press it.</h2>
+          <h2 className="sr-only">I design the screen, then I write what happens when you press it.</h2>
           <p aria-hidden="true">{SAY.map((part, a) => <span key={a} data-part>{part.map((w, i) => typeof w === 'string' ? <span key={i} className="w" data-w={w}><span>{w}</span></span> : <span key={i} className="w w--s"><Stamp name={w.s} /></span>)}</span>)}</p>
           <div className="prop prop--a"><Pic name="prop-pencil" alt="" sizes="16vw" /></div>
           <div className="prop prop--b"><Pic name="prop-laptop" alt="" sizes="18vw" /></div>
@@ -33,10 +33,10 @@ export function Home() {
       </section>
 
       <section className="band frame intro" aria-labelledby="h-intro">
-        <Title id="h-intro" stamp="dots">Comics, then code</Title>
+        <Title id="h-intro" stamp="dots">Design, then code</Title>
         <div className="intro__pic"><Pic name="asan-about" alt="Cartoon Asan giving a thumbs up" sizes="(max-width: 767px) 92vw, 36vw" /></div>
         <div className="bio">
-          <p><Stamp name="spark" className="stamp--lead" />Hi, I’m Asan. I drew a comic hero for my school’s yearly <span className="nb">event<Stamp name="burst" />,</span> and somewhere along the way I started writing code.</p>
+          <p><Stamp name="spark" className="stamp--lead" />Hi, I’m Asan. I design apps and graphics<Stamp name="burst" />, and I write the code that makes the apps work.</p>
           <p>Now I study in Jakarta and Malaysia<Stamp name="pin" />, and most of my time goes into AI models<Stamp name="square" />.</p>
           <div className="row"><Tile href="/about/" className="btn--full">Read my story</Tile></div>
         </div>

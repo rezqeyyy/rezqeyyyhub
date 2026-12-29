@@ -5,7 +5,7 @@ import { site } from '../data/site';
 import './globals.css';
 
 const title = `${site.name} | ${site.role}`;
-const og = { url: '/og.png', width: 1200, height: 630, alt: 'A 3D cartoon of Asan jumping next to the words I code it, I draw it, I make it move' };
+const og = { url: '/og.png', width: 1200, height: 630, alt: 'A 3D cartoon of Asan jumping next to the words I code it, I design it, I make it move' };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

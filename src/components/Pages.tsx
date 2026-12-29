@@ -46,7 +46,7 @@ export function WorkPage() {
 export function Capabilities() {
   return (
     <main id="main" tabIndex={-1} data-page="capabilities">
-      <Head title="What I make">Six things, from the first sketch to something that runs. Each one comes with projects you can open.</Head>
+      <Head title="What I make">Six things, from the first layout to something that runs. Each one comes with projects you can open.</Head>
       <div className="caps">
         {makes.map((m) => (
           <article className="cap frame" key={m.id}>
@@ -70,7 +70,7 @@ const FOR = [['City of Depok', 'Health screening'], ['JMUN 2025', 'Conference gr
 export function AboutPage() {
   return (
     <main id="main" tabIndex={-1} data-page="about">
-      <Head title="About me">From Jakarta, studying in Malaysia, usually somewhere between a sketch and a terminal.</Head>
+      <Head title="About me">From Jakarta, studying in Malaysia, usually somewhere between Figma and a terminal.</Head>
       <section className="band frame band--first me" aria-label="Who I am">
         <div className="me__card">
           <Pic name="asan-about" alt="Cartoon Asan giving a thumbs up" sizes="(max-width: 767px) 90vw, 38vw" />
@@ -80,7 +80,7 @@ export function AboutPage() {
           <div className="bio">
             <p><Stamp name="spark" className="stamp--lead" />Hi, I’m Asan. I study in two places at once<Stamp name="half" />: informatics at Politeknik Negeri Jakarta and computer science at Management and Science University in Malaysia<Stamp name="pin" />.</p>
             <p>My thesis is AppSco<Stamp name="square" />, an app that estimates scoliosis risk from one photo. My other AI projects ask simple questions too: is this picture real, where will the market open, is this customer about to leave?</p>
-            <p>Besides code I draw brands and screens<Stamp name="ball" />, and I edit <span className="nb">video<Stamp name="play" />.</span> That way I can take an idea from the first sketch to the thing you click.</p>
+            <p>Besides code I design apps and graphics<Stamp name="ball" />, and I edit <span className="nb">video<Stamp name="play" />.</span> That way I can take an idea from the first screen in Figma to the thing you click.</p>
           </div>
           <dl className="facts">
             <div><dt>Study</dt>{about.study.map(([a, b]) => <dd key={a}><strong>{a}</strong>{b}</dd>)}</div>
