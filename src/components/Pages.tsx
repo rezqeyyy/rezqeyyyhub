@@ -1,4 +1,5 @@
 // The five inner pages. The front page lives in Home.tsx, project pages in Case.tsx.
+import { Clients } from './Clients';
 import { Tunes } from './Tunes';
 import { about, groups, makes, offline, projects, videos } from '../data/site';
 import { Inquire } from './Inquire';
@@ -65,6 +66,7 @@ export function Capabilities() {
   );
 }
 
+const FOR = [['City of Depok', 'Health screening'], ['JMUN 2025', 'Conference graphics'], ['MAN 13 Jakarta', 'Event identity'], ['KMIPN VI', 'Coffee brand and mascot']];
 export function AboutPage() {
   return (
     <main id="main" tabIndex={-1} data-page="about">
@@ -89,6 +91,12 @@ export function AboutPage() {
       <section className="band frame" aria-labelledby="h-path">
         <Title id="h-path" stamp="half">How I got here</Title>
         <ol className="path">{about.path.map((x) => <li key={x.year}><b>{x.year}</b><h3>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+      </section>
+      <section className="band frame" id="work-experience" aria-labelledby="h-exp">
+        <Title id="h-exp" stamp="pin">Where I worked</Title>
+        <Clients />
+        <p className="free">Since August 2024 I also build websites as a freelancer: a dashboard that tracks cash flow, a company profile and an online shop.</p>
+        <div className="forwhom"><p>I also made things for</p><ul>{FOR.map(([who, what]) => <li key={who}><strong>{who}</strong><span>{what}</span></li>)}</ul></div>
       </section>
       <section className="band frame" id="hobbies" aria-labelledby="h-off">
         <Title id="h-off" stamp="ball">Off the clock</Title>

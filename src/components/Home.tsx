@@ -1,4 +1,5 @@
 import { projects, TABS, type Stamp as StampName } from '../data/site';
+import { ClientRow } from './Clients';
 import { Hero } from './Hero';
 import { Makes } from './Makes';
 import { Arrow, Cover, Pic, Stamp, Tile, Title } from './ui';
@@ -9,7 +10,6 @@ const WAVE = ['Mobile apps', 'Web apps', 'AI models', 'App design', 'Event graph
 // Four parts. The ground changes colour with each of them.
 const SAY: (string | { s: StampName })[][] = [['I', 'draw', { s: 'burst' }, 'the', 'screen,'], ['then', 'I', 'write', { s: 'square' }, 'what', 'happens'], ['when', 'you', 'press', { s: 'play' }, 'it.']];
 const SOME = ['appsco', 'keeva', 'real-or-ai', 'delisa', 'midsorathic', 'ihsg'].map((x) => projects.find((p) => p.slug === x)!);
-const FOR = [['City of Depok', 'Health screening'], ['Politeknik Negeri Jakarta', 'Campus web app'], ['JMUN 2025', 'Conference graphics'], ['MAN 13 Jakarta', 'Event identity'], ['KMIPN VI', 'Coffee brand and mascot']];
 const TOOLS = ['Python', 'Next.js', 'React', 'TypeScript', 'Flutter', 'Go', 'Laravel', 'PHP', 'PostgreSQL', 'FastAPI', 'XGBoost', 'YOLOv8', 'Figma', 'Illustrator', 'Premiere Pro'];
 
 // The front page only teases. Every part links to the page that tells the rest.
@@ -48,10 +48,7 @@ export function Home() {
         <p>Some alone<Stamp name="ball" />, many in teams<Stamp name="dots" />.</p>
       </section>
 
-      <section className="band frame band--first forwhom" aria-label="Who I made things for">
-        <p>Made with or for</p>
-        <ul>{FOR.map(([who, what]) => <li key={who}><strong>{who}</strong><span>{what}</span></li>)}</ul>
-      </section>
+      <ClientRow />
 
       <section className="band frame" aria-labelledby="h-makes">
         <Title id="h-makes" stamp="burst">What I make</Title>

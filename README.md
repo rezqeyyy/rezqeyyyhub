@@ -49,7 +49,8 @@ It's a [Next.js](https://nextjs.org) site in TypeScript, exported as plain files
 
 Where to change things:
 
-- Text, projects, songs and links: `src/data/site.ts`
+- Text, projects, clients, songs and links: `src/data/site.ts`
+- Client logos: put the file in `public/logo/` and write its file name next to the client's name in `site.ts`
 - Pictures: put a PNG in `art/work/`, run `npm run images`, then use its file name in `site.ts`
 - Pages and styles: `src/app/`
 - Sections and the five toys: `src/components/`

@@ -39,9 +39,12 @@ export function Tunes() {
     live.current.at = first; setAt(first); box.current!.append(slot);
     getApi().then((a) => {
       if (dead) return;
+      // Spotify marks its frame as lazy, so it would wait until you scroll down to it. Load it right away instead.
+      const wake = () => box.current?.querySelector('iframe')?.setAttribute('loading', 'eager');
       a.createController(slot, { uri: songs[first].uri, width: '100%', height: 152 }, (p) => {
         if (dead) return p.destroy();
         player.current = p;
+        wake();
         p.addListener('ready', () => {
           setState('ready'); box.current?.querySelector('iframe')?.setAttribute('title', 'Spotify player');
           if (!quiet && navigator.userActivation?.hasBeenActive !== false) p.play();
@@ -53,6 +56,7 @@ export function Tunes() {
           else if (data.position > 1000 && !end) live.current.ending = false;
         });
       });
+      wake();
     }).catch(() => { if (!dead) setState('off'); });
     const again = (e: MouseEvent) => { // About pressed while About is open
       if ((e.target as Element).closest?.('a[href="/about/"]') && !quiet) choose(next());

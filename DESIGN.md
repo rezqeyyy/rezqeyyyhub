@@ -14,6 +14,7 @@
 **Loading.** Asan chases his own cat, Endang: American Curl and Munchkin, so curled ears and short legs. The bar follows fonts, pictures and the page itself, at most 2.4 seconds. Between pages the same chase crosses a yellow curtain.
 **Menu.** 77 pictures of his face, 11 directions by 7. He follows the pointer, or the finger on a touch screen (15 pictures). Upright screens put the words on top and give him the rest.
 **Hobbies.** Games are named in text only: no game art or logos. The Spotify button has a slot for the official logo (`offline.spotify.logo`).
+**Clients.** A quiet centred row on the front page: official logo, name below, one name lighting up after the other. Role, time and work are on About (`Clients.tsx`). Logos keep their own colours and are never redrawn.
 **Music.** Fine Today and Karolina play in the official Spotify player (`Tunes.tsx`). Opening About starts one, the next visit starts the other. A round button stops it, and after that it stays off. Songs are never copied into this project.
 **Hands.** Four fingers and a thumb, three bones each, with palm pads and nails. He always holds things with a real grip, thumb on the other side.
 **One shape for every phone.** The petal between words is a glyph in `marks.woff2`. Star signs from the keyboard become emoji on an iPhone, so don't use them.

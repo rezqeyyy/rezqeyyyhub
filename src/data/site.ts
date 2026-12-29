@@ -32,7 +32,7 @@ export const site = {
   description:
     'Rizqi Asan Masika studies informatics between Jakarta and Malaysia. He builds apps and AI tools, designs interfaces and brands, and edits video.',
   email: 'rizqiasanmm@gmail.com',
-  socials: [{ label: 'GitHub', href: 'https://github.com/rezqeyyy' }],
+  socials: [{ label: 'GitHub', href: 'https://github.com/rezqeyyy' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rizqiasanmasika' }],
 };
 
 export const projects: Project[] = [
@@ -258,7 +258,7 @@ export const makes: { id: string; icon: Stamp; title: string; short: string; tex
 ];
 
 export const videos = [
-  { id: 'farewell', stills: 4, title: 'Farewell', text: 'Shown at the 2023 graduation of our school. The class lost years to COVID-19 and could still be together.', alt: 'A student in a denim jacket looks past the camera' },
+  { id: 'farewell', stills: 4, title: 'Farewell', text: 'Made for MAN 13 Jakarta and shown at our 2023 graduation. The class lost years to COVID-19 and could still be together.', alt: 'A student in a denim jacket looks past the camera' },
   { id: 'tolerance', stills: 4, title: 'Islam and Tolerance', text: 'A short film about faith without violence, made for MAN 13 Jakarta’s entry to a Ministry of Religious Affairs competition.', alt: 'Two people on a motorbike in front of a porridge stall' },
   { id: 'courtroom', stills: 3, title: 'Courtroom drama', text: 'A school assignment that got heated. With Kyla, Adel, Cynthia, Qonita, Nailin and Dante.', alt: 'Two judges in red collars read from their papers' },
   { id: 'museum', stills: 4, title: 'Museum review', text: 'An on-site report from a Jakarta museum, filmed in grade 11.', alt: 'A commuter train passing on the way to the museum' },
@@ -286,10 +286,18 @@ export const offline = {
   spotify: { href: 'https://open.spotify.com/user/n8ipi2zxxbrrc49rphfkdjah4', logo: '' }, // logo: put the official Spotify logo in public/ and write its path here, like '/spotify.svg'
 };
 
+// Where he worked. logo is a file in public/logo/, made for a dark ground.
+// The front page shows logo and name, the About page tells the rest.
+export const clients: { name: string; logo: string; role: string; time: string; text: string; href?: string }[] = [
+  { name: 'PT Ventura Semesta Wisata', logo: 'ventour.png', role: 'Fullstack developer, internship', time: 'December 2025 to May 2026', text: 'I built a dashboard for employees and the company profile website, and added features to their mobile app and website.' },
+  { name: 'MiniLemon', logo: 'minilemon.png', role: 'UI/UX designer, internship', time: 'November 2025 to March 2026', text: 'I designed the interface of a learning app, for phones and for the web.' },
+  { name: 'Politeknik Negeri Jakarta', logo: 'pnj.png', role: 'Web developer and UI/UX designer', time: '2024', text: 'In a team of five I worked on the design, the frontend and the backend of SiKompen, the campus site where students work off missed hours. My backend part was the supervisor module.', href: '/work/sikompen/' },
+];
+
 export const about = {
   path: [
     { year: '2022', title: 'It started with a comic', text: 'I drew the logo and the sponsorship proposal for the yearly event of my school, MAN 13 Jakarta. The hero was a wayang puppet.' },
-    { year: '2023', title: 'One film, two universities', text: 'My farewell film was shown at our graduation. The same year I began at Politeknik Negeri Jakarta and at Management and Science University in Malaysia.' },
+    { year: '2023', title: 'Goodbye school, hello campus', text: 'I made the farewell film for MAN 13 Jakarta, my high school, and it was shown at our graduation there. After that I started university, at Politeknik Negeri Jakarta and at Management and Science University in Malaysia.' },
     { year: '2024', title: 'Websites for other people', text: 'I worked as a campus web developer, a UI/UX designer and a freelancer, and took two courses on the side.' },
     { year: '2025', title: 'Apps with real users in mind', text: 'I worked as a mobile developer, helped build DeLISA for pregnant women in Depok and made the graphics for JMUN.' },
     { year: '2026', title: 'Models', text: 'Real or AI, IHSG, Keeva and AppSco. AppSco is my thesis, and I showed it at the MSU iRex expo in December.' },
