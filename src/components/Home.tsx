@@ -48,7 +48,7 @@ export function Home() {
 
       <section className="band frame doors" aria-label="More to see">
         <a href="/labs/"><span><strong>Labs</strong>Five demos you can play with</span><Pic name="asan-ai" alt="" sizes="30vw" /><Arrow /></a>
-        <a href="/about/"><span><strong>About</strong>My story, my hobbies and my cat</span><Pic name="asan-about" alt="" sizes="30vw" /><Arrow /></a>
+        <a href="/about/"><span><strong>About</strong>My story, my hobbies and Endang, my cat</span><Pic name="asan-about" alt="" sizes="30vw" /><Arrow /></a>
       </section>
     </main>
   );

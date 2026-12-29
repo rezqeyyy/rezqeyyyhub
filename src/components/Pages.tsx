@@ -93,7 +93,7 @@ export function AboutPage() {
         <Title id="h-off" stamp="ball">Off the clock</Title>
         <div className="off">
           <article className="off__games">
-            <Pic name="asan-game" alt="Cartoon Asan with a headset and a game controller, his orange cat sitting next to him" sizes="(max-width: 767px) 92vw, 46vw" />
+            <Pic name="asan-game" alt="Cartoon Asan with a headset and a game controller, his cat Endang sitting next to him" sizes="(max-width: 767px) 92vw, 46vw" />
             <h3>I play games</h3>
             <p>My top two:</p>
             <ol>{offline.games.map((g) => <li key={g.title}><Stamp name={g.stamp} /><div><strong>{g.title}</strong><span>{g.text}</span></div></li>)}</ol>
@@ -105,8 +105,8 @@ export function AboutPage() {
             <a className="spot-btn" href={offline.spotify.href}>{offline.spotify.logo ? <img src={offline.spotify.logo} alt="" width={26} height={26} /> : <Stamp name="play" />}<span>My profile on Spotify</span><Arrow /></a>
           </article>
           <article className="off__cat">
-            <Loop name="cat" alt="A 3D orange and white cat with curled ears, swaying its tail" width={480} height={520} />
-            <div><h3>{offline.catName ? `And this is ${offline.catName}` : 'And this is my cat'}</h3><p>Orange and white, with ears that curl backwards. Also the one I chase while the page loads.</p></div>
+            <Loop name="cat" alt="Endang, a 3D orange and white cat with curled ears and short legs, swaying its tail" width={480} height={520} />
+            <div><h3>And this is {offline.catName}</h3><p>Half American Curl, half Munchkin. That explains the ears that bend backwards and the very short legs. Still faster than me: see the loading screen.</p></div>
           </article>
         </div>
       </section>

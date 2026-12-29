@@ -11,6 +11,6 @@
 **Reduced motion.** Still pictures, no flying words. There is also a pause button on the first screen.
 
 **Pages.** Home is the short version. Work, Capabilities, About, Labs and Inquire hold the rest.
-**Loading.** Asan chases his own cat, an orange and white one with curled ears. The bar follows fonts, pictures and the page itself, at most 2.4 seconds. Between pages the same chase crosses a yellow curtain.
-**Menu.** Twelve pictures of his face, from looking up to looking down. He turns to the line you point at.
+**Loading.** Asan chases his own cat, Endang: American Curl and Munchkin, so curled ears and short legs. The bar follows fonts, pictures and the page itself, at most 2.4 seconds. Between pages the same chase crosses a yellow curtain.
+**Menu.** 77 pictures of his face, 11 directions by 7. He follows the pointer, or the finger on a touch screen (15 pictures). Upright screens put the words on top and give him the rest.
 **Hobbies.** Games are named in text only: no game art or logos. The Spotify button has a slot for the official logo (`offline.spotify.logo`).

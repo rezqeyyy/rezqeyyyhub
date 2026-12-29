@@ -17,7 +17,7 @@ export function Actor({ name, alt, sizes, eager }: { name: 'hero' | 'wave'; alt:
     let gl: WebGLRenderingContext | null = null, video: HTMLVideoElement | null = null, raf = 0, seen = false, dead = false, moved = 0;
     const small = innerWidth < 768, onScroll = () => { moved = performance.now(); };
     if (small) addEventListener('scroll', onScroll, { passive: true }); // on phones he holds still while the page moves, so scrolling stays smooth
-    const still = () => document.documentElement.classList.contains('still') || document.hidden;
+    const root = document.documentElement.classList, still = () => root.contains('still') || root.contains('menu-on') || document.hidden;
     const start = () => {
       gl = c.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
       if (!gl) return;

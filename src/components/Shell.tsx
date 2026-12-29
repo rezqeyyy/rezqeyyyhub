@@ -9,7 +9,7 @@ const RUN = `${process.env.NEXT_PUBLIC_VID ?? '/vid/'}run.webp`;
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <div id="loader" aria-hidden="true"><img src={RUN} alt="" width={760} height={460} /><div className="loader__row"><strong>asan<span>masika</span></strong><i><i id="loader-bar" /></i></div></div>
+      <div id="loader" aria-hidden="true"><img src={RUN} alt="" width={760} height={540} /><div className="loader__row"><strong>asan<span>masika</span></strong><i><i id="loader-bar" /></i></div></div>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="top"><div className="top__in">
         <Face />
@@ -20,7 +20,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <Menu />
       {children}
       <Contact />
-      <div id="curtain" aria-hidden="true"><strong id="curtain-name" /><img src={RUN} alt="" width={760} height={460} loading="lazy" /></div>
+      <div id="curtain" aria-hidden="true"><strong id="curtain-name" /><img src={RUN} alt="" width={760} height={540} loading="lazy" /></div>
     </>
   );
 }

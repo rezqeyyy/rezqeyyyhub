@@ -55,5 +55,5 @@ export const Title = ({ id, children, stamp }: { id: string; children: React.Rea
 );
 
 export const Cover = ({ p, sizes, eager }: { p: Project; sizes: string; eager?: boolean }) => (
-  <span className="cover" data-fit={p.cover.fit ?? 'full'} style={{ background: p.cover.bg }}><Pic name={p.cover.img} alt={p.cover.alt} sizes={sizes} eager={eager} /></span>
+  <span className="cover" data-fit={p.cover.fit ?? 'full'} style={{ background: p.cover.bg, '--pos': p.cover.pos } as React.CSSProperties}><Pic name={p.cover.img} alt={p.cover.alt} sizes={sizes} eager={eager} /></span>
 );

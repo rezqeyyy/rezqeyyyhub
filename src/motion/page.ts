@@ -40,7 +40,7 @@ function moving() {
   const one = text ? (text.parentNode as SVGTextElement).getComputedTextLength() / 5 : 0;
   let x = 0;
   const tick = (_: number, delta: number) => {
-    if (text && !document.documentElement.classList.contains('still')) {
+    if (text && !/still|menu-on/.test(document.documentElement.className)) {
       const r = text.ownerSVGElement!.getBoundingClientRect();
       if (r.top < innerHeight && r.bottom > 0) { x = (x + Math.min(delta, 50) * 0.055) % one; text.setAttribute('startOffset', String(-x)); }
     }

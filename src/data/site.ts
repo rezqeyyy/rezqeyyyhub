@@ -20,7 +20,7 @@ export type Project = {
   line: string; // one sentence, also the meta description
   front: string; // what people see
   back: string; // how it works
-  cover: { img: string; alt: string; bg: string; fit?: 'full' | 'window' | 'phone' }; // full: edge to edge, window: a screenshot on colour, phone: tall screens
+  cover: { img: string; alt: string; bg: string; pos?: string; fit?: 'full' | 'window' | 'phone' }; // full: edge to edge, window: a screenshot on colour, phone: tall screens
   flow?: { title: string; steps: [string, string][] }; // how it runs, four steps
   media: { img: string; alt: string; caption: string; span: number }[];
 };
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     line: 'Posts, form headers and ID cards for the Jakarta International Model United Nations conference.',
     front: 'The Sport for Development post is one drawing cut into three squares. On the feed they join up again. The ID cards carry the same pink and red, with the Monas skyline at the foot.',
     back: 'Committee, participants and delegates all wear the same card, so only the name block changes. The details go on the reverse.',
-    cover: { img: 'jmun-sport', alt: 'JMUN post for the International Day of Sport for Development and Peace, with a runner on red', bg: '#d42a4a' },
+    cover: { img: 'jmun-sport', alt: 'JMUN post for the International Day of Sport for Development and Peace, with a runner on red', bg: '#d42a4a', pos: '0 50%' },
     media: [
       { img: 'jmun-sport', alt: 'Three posts side by side forming one drawing with flags, a runner, a gymnast and a cyclist', caption: 'The three posts as they meet on the feed.', span: 6 },
       { img: 'jmun-header', alt: 'Header for the chairs recruitment form', caption: 'Header for the chairs recruitment form.', span: 4 },
@@ -273,9 +273,8 @@ export const pages: { id: string; label: string; stamp: Stamp; title: string; de
   { id: 'inquire', label: 'Inquire', stamp: 'play', title: 'Inquire', description: 'Write to Rizqi Asan Masika about an internship, a project or a question. Four short steps, then your own mail app opens.' },
 ];
 
-// Your cat's name goes in catName. Leave it empty and the page says "my cat".
 export const offline = {
-  catName: '',
+  catName: 'Endang',
   games: [
     { title: 'Valorant', text: 'A tactical shooter: five against five, and every angle counts.', stamp: 'ball' as Stamp },
     { title: 'Ghost of Tsushima', text: 'A samurai adventure on an island where the wind shows you the way.', stamp: 'half' as Stamp },
