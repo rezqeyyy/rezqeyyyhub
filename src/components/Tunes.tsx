@@ -1,6 +1,7 @@
 'use client';
 // Asan's two favourite songs in the official Spotify player. Coming in through an "About" link starts one of them,
-// and the next visit starts the other one. A browser may refuse sound: then the round button at the bottom waits for a press.
+// and the next visit starts the other one. A browser may refuse sound until you touch the page. On a phone the Spotify
+// player then comes to the bottom of the screen, because only a press on the player itself is sure to start it.
 import { useEffect, useRef, useState } from 'react';
 import { offline } from '../data/site';
 import { Arrow } from './ui';
@@ -29,12 +30,12 @@ const Bars = ({ on }: { on: boolean }) => <i className={`bars${on ? ' on' : ''}`
 
 export function Tunes() {
   const box = useRef<HTMLDivElement>(null), player = useRef<Player | null>(null);
-  const [at, setAt] = useState(0), [on, setOn] = useState(false), [state, setState] = useState<'wait' | 'ready' | 'off'>('wait'), [near, setNear] = useState(false);
-  const live = useRef({ on: false, at: 0, ending: false });
+  const [at, setAt] = useState(0), [on, setOn] = useState(false), [state, setState] = useState<'wait' | 'ready' | 'off'>('wait'), [near, setNear] = useState(false), [ask, setAsk] = useState(false);
+  const live = useRef({ on: false, at: 0, ending: false, heard: false });
 
   const choose = (i: number) => { live.current.at = i; live.current.ending = false; setAt(i); player.current?.loadUri(songs[i].uri); player.current?.play(); };
   useEffect(() => {
-    let dead = false;
+    let dead = false, wait = 0;
     const first = next(), slot = document.createElement('div');
     live.current.at = first; setAt(first); box.current!.append(slot);
     getApi().then((a) => {
@@ -48,9 +49,11 @@ export function Tunes() {
         p.addListener('ready', () => {
           setState('ready'); box.current?.querySelector('iframe')?.setAttribute('title', 'Spotify player');
           if (!quiet && navigator.userActivation?.hasBeenActive !== false) p.play();
+          if (!quiet && matchMedia('(pointer: coarse)').matches) wait = window.setTimeout(() => setAsk(!live.current.heard), 2000);
         });
         p.addListener('playback_update', ({ data }) => {
           live.current.on = !data.isPaused; setOn(!data.isPaused);
+          if (!data.isPaused && data.position > 0 && !live.current.heard) { live.current.heard = true; setAsk(false); }
           const end = data.duration > 0 && data.position >= data.duration - 400; // one song ends, the other begins
           if (end && !live.current.ending) { choose((live.current.at + 1) % songs.length); live.current.ending = true; }
           else if (data.position > 1000 && !end) live.current.ending = false;
@@ -62,8 +65,8 @@ export function Tunes() {
       if ((e.target as Element).closest?.('a[href="/about/"]') && !quiet) choose(next());
     };
     document.addEventListener('click', again);
-    const host = box.current, io = new IntersectionObserver(([e]) => setNear(e.isIntersecting)); io.observe(host!); // the round button steps aside when the player itself is on screen
-    return () => { dead = true; io.disconnect(); document.removeEventListener('click', again); try { player.current?.destroy(); } catch { /* already gone */ } player.current = null; live.current.on = false; host?.replaceChildren(); };
+    const host = box.current, seat = host!.parentElement!, io = new IntersectionObserver(([e]) => setNear(e.isIntersecting)); io.observe(seat); // the round button steps aside when the player itself is on screen
+    return () => { dead = true; clearTimeout(wait); io.disconnect(); document.removeEventListener('click', again); try { player.current?.destroy(); } catch { /* already gone */ } player.current = null; live.current.on = live.current.heard = false; host?.replaceChildren(); };
   }, []);
 
   const press = () => {
@@ -81,8 +84,11 @@ export function Tunes() {
             : <button type="button" aria-pressed={i === at} disabled={state === 'wait'} onClick={() => { quiet = false; if (i === live.current.at) { quiet = live.current.on; player.current?.togglePlay(); } else choose(i); }}><Bars on={on && i === at} /><span><strong>{s.title}</strong>{s.by}</span></button>}</li>
         ))}
       </ul>
-      <div className="songs__box" ref={box} hidden={state === 'off'} />
-      {state === 'ready' && !near && <button type="button" className="now" onClick={press} aria-label={`${on ? 'Pause' : 'Play'} ${songs[at].title} by ${songs[at].by}`}><Bars on={on} /><span>{songs[at].title}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d={on ? 'M4 3h4v14H4zM12 3h4v14h-4z' : 'M5 3l12 7-12 7z'} /></svg></button>}
+      <div className="songs__seat" hidden={state === 'off'}>
+        <div className={ask && !near ? 'songs__box songs__box--ask' : 'songs__box'} ref={box} />
+        {ask && !near && <div className="nudge"><span>Press play for music</span><button type="button" onClick={() => { quiet = true; setAsk(false); }}>No thanks</button></div>}
+      </div>
+      {state === 'ready' && !near && !ask && <button type="button" className="now" onClick={press} aria-label={`${on ? 'Pause' : 'Play'} ${songs[at].title} by ${songs[at].by}`}><Bars on={on} /><span>{songs[at].title}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d={on ? 'M4 3h4v14H4zM12 3h4v14h-4z' : 'M5 3l12 7-12 7z'} /></svg></button>}
     </>
   );
 }

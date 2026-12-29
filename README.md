@@ -12,7 +12,7 @@ You don't need to know anything about code to look around. Open the link and cli
 
 - **My work.** 18 projects, some made alone and many made in teams. Each one has its own page with what it does and how it works.
 - **Labs.** Five small toys to play with. You can hunt for the parts of a picture that were faked, or bend a spine and watch the angle change.
-- **About me.** My story so far, the games I play and two songs I love. One of them starts when you open the page, and there's a button to stop it.
+- **About me.** My story so far, the games I play and two songs I love. On a computer one of them starts when you open the page. On some phones you press play first.
 - **Endang.** My cat, half American Curl and half Munchkin. I chase her on the loading screen and I never catch her.
 - **Inquire.** A short form that turns into an email to me. Nothing you type is saved on the site.
 
