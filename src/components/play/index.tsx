@@ -19,7 +19,7 @@ const TABS: { id: Demo; slug: string; title: string; text: string }[] = [
   { id: 'screening', slug: 'delisa', title: 'DeLISA', text: 'Check the rule' },
 ];
 
-/** Home: one tab under each letter of DEMOS. */
+/** Home: five tabs, the open one is the widest. */
 export function PlayTabs() {
   const [on, setOn] = useState(0);
   const keys = (e: React.KeyboardEvent) => {
@@ -35,16 +35,13 @@ export function PlayTabs() {
       <div className="tabs" role="tablist" aria-label="Playable ideas" onKeyDown={keys}>
         {TABS.map((t, i) => (
           <button key={t.id} id={`tab-${i}`} type="button" role="tab" aria-selected={i === on} aria-controls="play-panel" tabIndex={i === on ? 0 : -1} className="tab" onClick={() => setOn(i)}>
-            <span className="tab__in">
-              <span className="tab__f"><strong>{t.title}</strong><span>{t.text}</span></span>
-              <span className="tab__b" aria-hidden="true"><strong>{t.title}</strong><span>{t.text}</span></span>
-            </span>
+            <strong>{t.title}</strong><span>{t.text}</span>
           </button>
         ))}
       </div>
       <div className="panel" id="play-panel" role="tabpanel" aria-labelledby={`tab-${on}`}>
         <Play key={tab.id} demo={tab.id} />
-        <Tile href={`/work/${tab.slug}/`} tone="code" className="panel__go">{`Read about ${tab.title}`}</Tile>
+        <Tile href={`/work/${tab.slug}/`} className="panel__go btn--ink">{`Read about ${tab.title}`}</Tile>
       </div>
     </>
   );

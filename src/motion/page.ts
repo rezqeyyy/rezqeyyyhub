@@ -1,65 +1,118 @@
-// Page furniture: cards that turn in, video stills that cut, menu, current section, copy button.
+// Page furniture: the sentence that lights up, video stills that cut, menu, current section, copy button.
 import { gsap } from 'gsap';
 import { lenis, onPage, reduced } from './engine';
 
-function cards() {
+// The sentence. On a computer each word flies in while the block stays in view; on phones nothing is pinned
+// and the words land as they cross the screen. The ground flips colour with the second part.
+function sentence() {
+  const box = document.querySelector<HTMLElement>('[data-say]');
+  if (!box) return;
+  const parts = [...box.querySelectorAll<HTMLElement>('[data-part]')], words = [...box.querySelectorAll<HTMLElement>('.w')];
   if (reduced()) return;
-  const list = [...document.querySelectorAll<HTMLElement>('.card')].filter((c) => c.getBoundingClientRect().top > innerHeight);
-  list.forEach((c) => c.classList.add('pre'));
-  const io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e, i) => {
-    io.unobserve(e.target);
-    gsap.delayedCall(i * 0.07, () => e.target.classList.remove('pre'));
-  }), { rootMargin: '0px 0px -12% 0px' });
-  list.forEach((c) => io.observe(c));
-  return () => io.disconnect();
+  const ends = parts.map((p) => words.indexOf([...p.querySelectorAll<HTMLElement>('.w')].at(-1)!) + 1);
+  const from = words.map((_, i) => [((i * 53) % 90) - 45, ((i * 37) % 70) - 35]);
+  let last = -1;
+  const read = () => {
+    const r = box.getBoundingClientRect(), pinned = innerWidth > 767;
+    if (r.top > innerHeight || r.bottom < 0) return;
+    const p = Math.max(0, Math.min(1, pinned ? (-r.top + innerHeight * 0.25) / (r.height - innerHeight * 0.95) : (innerHeight * 0.8 - r.top) / (r.height * 0.85)));
+    if (Math.abs(p - last) < 0.0005) return;
+    last = p;
+    const at = p * (words.length + 1.5);
+    words.forEach((w, i) => {
+      const q = Math.max(0, Math.min(1, (at - i) / 1.5)), e = 1 - (1 - q) ** 3;
+      w.style.setProperty('--o', e.toFixed(3));
+      w.style.setProperty('--s', (1 + (1 - e) * (pinned ? 1.7 : 0.35)).toFixed(3));
+      w.style.setProperty('--x', `${((1 - e) * from[i][0] * (pinned ? 1 : 0)).toFixed(1)}%`);
+      w.style.setProperty('--y', `${((1 - e) * from[i][1]).toFixed(1)}%`);
+    });
+    box.classList.toggle('flip', at > ends[0] + 0.6 && at < ends[1] + 0.6);
+    if (pinned) [['--a', 60, -90], ['--b', 95, -110], ['--c', 130, -90]].forEach(([k, a, d]) => box.style.setProperty(k as string, `${((a as number) + p * (d as number)).toFixed(1)}%`));
+  };
+  gsap.ticker.add(read);
+  return () => gsap.ticker.remove(read);
 }
 
-// Case pages: the back panel opens like a card, then the steps turn over one by one.
-function panels() {
+// Words travel along the wave; the two rows of covers slide against each other.
+function moving() {
   if (reduced()) return;
-  const list = [...document.querySelectorAll<HTMLElement>('.sides, .flow')].filter((c) => c.getBoundingClientRect().top > innerHeight * 0.8);
-  list.forEach((c) => c.classList.add('pre'));
-  document.querySelectorAll<HTMLElement>('.flow .turn').forEach((t, i) => { t.style.transitionDelay = `${i * 0.16}s`; });
-  const io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e) => { io.unobserve(e.target); e.target.classList.remove('pre'); }), { threshold: 0.3 });
-  list.forEach((c) => io.observe(c));
-  return () => io.disconnect();
+  const text = document.querySelector<SVGTextPathElement>('[data-wave] textPath'), belts = [...document.querySelectorAll<HTMLElement>('[data-belt]')];
+  const one = text ? (text.parentNode as SVGTextElement).getComputedTextLength() / 5 : 0;
+  let x = 0;
+  const tick = (_: number, delta: number) => {
+    if (text && !document.documentElement.classList.contains('still')) {
+      const r = text.ownerSVGElement!.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) { x = (x + Math.min(delta, 50) * 0.055) % one; text.setAttribute('startOffset', String(-x)); }
+    }
+    if (innerWidth > 767) belts.forEach((b) => {
+      const r = b.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) b.style.setProperty('--p', ((innerHeight - r.top) / (innerHeight + r.height)).toFixed(4));
+    });
+  };
+  gsap.ticker.add(tick);
+  return () => gsap.ticker.remove(tick);
 }
 
+// The things around him drift a little with the pointer.
+function pointer() {
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (!hero || reduced() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const at = { x: 0, y: 0 }, set = () => { hero.style.setProperty('--mx', at.x.toFixed(3)); hero.style.setProperty('--my', at.y.toFixed(3)); };
+  const move = (e: PointerEvent) => gsap.to(at, { x: (e.clientX / innerWidth - 0.5) * 2, y: (e.clientY / innerHeight - 0.5) * 2, duration: 0.9, ease: 'power3.out', overwrite: true, onUpdate: set });
+  hero.addEventListener('pointermove', move);
+  return () => { hero.removeEventListener('pointermove', move); gsap.killTweensOf(at); };
+}
+
+// The thick line under a title is drawn when the title comes into view.
+function titles() {
+  if (reduced()) return;
+  const list = [...document.querySelectorAll<HTMLElement>('[data-title]')].filter((t) => t.getBoundingClientRect().top > innerHeight);
+  list.forEach((t) => t.classList.add('wait'));
+  const io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e) => { io.unobserve(e.target); e.target.classList.remove('wait'); }), { threshold: 0.6 });
+  list.forEach((t) => io.observe(t));
+  return () => { io.disconnect(); list.forEach((t) => t.classList.remove('wait')); };
+}
+
+// Video stills: the next one opens from the middle, like the picture in his hands.
 function reels() {
   const box = document.querySelector<HTMLElement>('.reels');
   if (!box || reduced()) return;
   const items = [...box.querySelectorAll<HTMLElement>('[data-reel]')].map((el, i) => ({
-    turn: el.querySelector<HTMLElement>('.turn')!, faces: [...el.querySelectorAll('img')], src: JSON.parse(el.dataset.reel!) as string[], n: 0, at: 1.2 + i * 0.55,
+    pic: el.querySelector<HTMLElement>('.reel__pic')!, img: el.querySelector('img')!, src: JSON.parse(el.dataset.reel!) as string[], n: 0, at: 0.8 + i * 0.6,
   }));
   let seen = false, paused = false, clock = 0;
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; });
   io.observe(box);
   const tick = (_: number, delta: number) => {
-    if (!seen || paused) return;
+    if (!seen || paused || document.documentElement.classList.contains('still')) return;
     clock += Math.min(delta, 50) / 1000;
     items.forEach((it) => {
       if (clock < it.at) return;
       it.at += 3.6;
-      it.n++;
-      it.turn.style.transform = `rotateY(${it.n * 180}deg)`;
-      const hidden = it.faces[(it.n + 1) % 2]; // the face now turning away gets the still after next
-      gsap.delayedCall(0.9, () => { hidden.src = it.src[(it.n + 1) % it.src.length]; });
+      it.n = (it.n + 1) % it.src.length;
+      const top = new Image();
+      top.alt = ''; top.src = it.src[it.n];
+      top.decode().then(() => {
+        it.pic.append(top);
+        gsap.fromTo(top, { clipPath: 'inset(0% 50% 0% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power3.inOut', onComplete: () => { it.img.src = top.src; it.img.decode().catch(() => {}).then(() => top.remove()); } });
+      }).catch(() => {});
     });
   };
   gsap.ticker.add(tick);
-  const btn = document.querySelector<HTMLElement>('[data-pause]');
-  btn?.addEventListener('click', () => {
+  const btn = document.querySelector<HTMLElement>('[data-pause]')!;
+  const press = () => {
     paused = !paused;
     btn.setAttribute('aria-pressed', String(paused));
-    btn.querySelectorAll('.tile__in > span').forEach((s) => { s.textContent = paused ? 'Play the cuts' : 'Pause the cuts'; });
-  });
-  return () => { gsap.ticker.remove(tick); io.disconnect(); };
+    btn.querySelectorAll('.roll > span').forEach((s) => { s.textContent = paused ? 'Play the cuts' : 'Pause the cuts'; });
+  };
+  btn.addEventListener('click', press);
+  return () => { gsap.ticker.remove(tick); io.disconnect(); btn.removeEventListener('click', press); };
 }
 
 function current() {
   const links = [...document.querySelectorAll<HTMLElement>('[data-nav]')];
   const set = (id: string | null) => links.forEach((l) => (l.dataset.nav === id ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
-  set(document.querySelector<HTMLElement>('.case')?.dataset.tone ?? null); // case pages mark their section
+  set(document.querySelector('.case') ? 'work' : null); // case pages belong to Work
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) set(e.target.id);
     else if (links.some((l) => l.dataset.nav === e.target.id && l.hasAttribute('aria-current'))) set(null);
@@ -71,26 +124,22 @@ function current() {
 export function closeMenu(focus = false) {
   const menu = document.getElementById('menu')!, btn = document.querySelector<HTMLButtonElement>('.top__menu')!;
   if (menu.hidden) return;
-  menu.hidden = true; btn.textContent = 'Menu'; btn.setAttribute('aria-expanded', 'false'); lenis?.start();
+  menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); lenis?.start();
   document.documentElement.style.overflow = '';
   if (focus) btn.focus();
 }
 
 function shell() { // once: header and footer survive navigation
   const top = document.querySelector('.top')!;
-  let last = 0;
-  addEventListener('scroll', () => { // step aside on the way down, come back on the way up
-    if (Math.abs(scrollY - last) < 6) return;
-    top.classList.toggle('away', scrollY > last && scrollY > 200 && !!document.getElementById('menu')!.hidden);
-    top.classList.toggle('solid', scrollY > 200);
-    last = scrollY;
+  addEventListener('scroll', () => {
+    top.classList.toggle('solid', scrollY > 40);
   }, { passive: true });
   const menu = document.getElementById('menu')!, btn = document.querySelector<HTMLButtonElement>('.top__menu')!;
   btn.addEventListener('click', () => {
     if (!menu.hidden) return closeMenu();
-    menu.hidden = false; btn.textContent = 'Close'; btn.setAttribute('aria-expanded', 'true'); lenis?.stop();
+    menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); lenis?.stop();
     document.documentElement.style.overflow = 'clip';
-    if (!reduced()) gsap.fromTo(menu.children, { rotateX: -90, transformOrigin: '50% 0%' }, { rotateX: 0, duration: 0.6, stagger: 0.06, ease: 'back.out(1.3)' });
+    if (!reduced()) gsap.fromTo(menu.children, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, stagger: 0.05, ease: 'power3.out', clearProps: 'clipPath' });
   });
   addEventListener('keydown', (e) => {
     if (menu.hidden) return;
@@ -104,4 +153,4 @@ function shell() { // once: header and footer survive navigation
   });
 }
 
-export function startPage() { shell(); onPage(cards); onPage(panels); onPage(reels); onPage(current); }
+export function startPage() { shell(); onPage(sentence); onPage(moving); onPage(pointer); onPage(titles); onPage(reels); onPage(current); }

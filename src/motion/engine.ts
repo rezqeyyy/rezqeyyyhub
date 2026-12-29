@@ -7,7 +7,7 @@ export const canHover = () => matchMedia('(hover: hover) and (pointer: fine)').m
 export let lenis: Lenis | null = null;
 
 export function startScroll() {
-  if (reduced() || lenis) return;
+  if (reduced() || lenis || !canHover()) return; // phones keep their own native scrolling
   lenis = new Lenis({ lerp: 0.12 });
   gsap.ticker.add((t) => lenis?.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -16,6 +16,7 @@ export function toTop(smooth = false) { if (lenis) lenis.scrollTo(0, { immediate
 export function toId(id: string, instant = false) {
   const el = document.getElementById(id);
   if (!el) return;
+  lenis?.resize(); // the page may just have changed height
   if (lenis) lenis.scrollTo(el, { immediate: instant, force: true, duration: 1.2 });
   else el.scrollIntoView();
 }

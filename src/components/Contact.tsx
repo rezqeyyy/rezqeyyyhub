@@ -1,46 +1,38 @@
 'use client';
-// The footer board: EMAIL, ASAN, and a third row that spells the visitor's own name.
 import { useState } from 'react';
 import { site } from '../data/site';
-import { Board, Glyph } from './Board';
-import { Tile } from './ui';
+import { Actor } from './Actor';
+import { Stamp, Tile, Title } from './ui';
 
-const MAX = 9;
-
+const [user, host] = site.email.split('@');
 export function Contact() {
   const [name, setName] = useState('');
-  const letters = name.normalize('NFD').toUpperCase().replace(/[^A-Z]/g, '').slice(0, MAX);
-  const word = letters || 'YOU';
   const nice = name.trim();
-  const subject = nice ? `Hi Asan, I’m ${nice}` : 'Hi Asan';
-  const mail = `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
-  const [said, setSaid] = useState('Copy address');
+  const mail = `mailto:${site.email}?subject=${encodeURIComponent(nice ? `Hi Asan, I’m ${nice}` : 'Hi Asan')}`;
+  const [said, setSaid] = useState('Copy email');
   const copy = async () => {
-    try { await navigator.clipboard.writeText(site.email); setSaid('Copied'); } catch { setSaid('Select it on the left'); }
-    setTimeout(() => setSaid('Copy address'), 2200);
+    try { await navigator.clipboard.writeText(site.email); setSaid('Copied!'); } catch { setSaid('Select it above'); }
+    setTimeout(() => setSaid('Copy email'), 2200);
   };
   return (
     <footer className="foot" id="contact">
       <div className="foot__say">
-        <h2>Put your name under mine and write to me.</h2>
-        <p>I’m looking for an internship in AI or software engineering. If you have one, or a question about any of this, I read every mail.</p>
-        <label className="foot__name"><span>Your name</span>
-          <input id="visitor" type="text" value={name} maxLength={14} autoComplete="given-name" autoCapitalize="words" spellCheck={false} onChange={(e) => setName(e.target.value)} />
-        </label>
+        <Title id="h-contact">Say halo</Title>
+        <a className="foot__mail" href={mail} aria-label={site.email}>{user}<b>@</b><br />{host.split('.')[0]}<b>.{host.split('.')[1]}</b></a>
+        <p className="foot__open">I’m open to</p>
+        <ul className="foot__chips"><li>AI internships</li><li>Software engineering internships</li><li>Good questions</li></ul>
+        <label className="foot__name"><span>And you are?</span><input id="visitor" type="text" value={name} maxLength={14} autoComplete="given-name" autoCapitalize="words" spellCheck={false} onChange={(e) => setName(e.target.value)} /></label>
+        <div className="row"><Tile href={mail} className="btn--accent">Write to me</Tile><Tile onClick={copy}>{said}</Tile></div>
       </div>
-      <a className="foot__board" href={mail} aria-label={`Email me at ${site.email}`}>
-        <Board mode="enter" rows={[{ front: 'RIZQI', back: 'EMAIL', tone: 'about' }, { front: 'ASAN', back: 'CODE', tone: 'code', still: true }]} />
-        <span className="you" data-tone="video" style={{ '--n': word.length } as React.CSSProperties} aria-hidden="true">
-          {[...word].map((ch, i) => <span className="you__cell" key={`${i}${ch}`}><Glyph ch={ch} /></span>)}
-        </span>
-      </a>
+      <div className="foot__fig">
+        <p className="bubble" aria-live="polite">Halo{nice ? `, ${nice}` : ''}!<Stamp name="spark" /></p>
+        <Actor name="wave" alt="Cartoon Asan waving, with Kopi Kap standing on his other hand" sizes="(max-width: 767px) 90vw, 42vw" />
+      </div>
       <div className="foot__row">
-        <a className="link foot__mail" href={mail}>{site.email}</a>
-        <Tile tone="about" onClick={copy}>{said}</Tile>
-        <ul>{site.socials.map((s) => <li key={s.label}><a className="link" href={s.href}>{s.label}</a></li>)}</ul>
-        <p className="foot__small">© 2026 {site.name}. Set in Archivo, built with Next.js and GSAP.</p>
+        <p>© 2026 {site.name}</p><p>Jakarta and Malaysia</p>
+        <ul>{site.socials.map((s) => <li key={s.label}><a className="link" href={s.href}>{s.label}</a></li>)}<li><a className="link" href="#main">Back to top</a></li></ul>
       </div>
-      <p className="sr-only" aria-live="polite">{said === 'Copy address' ? '' : said}</p>
+      <p className="sr-only" aria-live="polite">{said === 'Copy email' ? '' : said}</p>
     </footer>
   );
 }

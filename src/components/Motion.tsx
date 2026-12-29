@@ -1,10 +1,9 @@
 'use client';
-// Connects the motion code to the Next.js router. Internal links: fifteen tiles close over the page,
-// the route changes underneath, the tiles open. Back and forward skip the tiles.
+// Connects the motion code to the Next.js router. Internal links: a shape grows over the page,
+// the route changes underneath, then it closes. Back and forward skip it.
 import { useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { mountPage, startScroll, toId, toTop, unmountPage } from '../motion/engine';
-import { startBoards } from '../motion/board';
 import { closeMenu, startPage } from '../motion/page';
 import { cover, open } from '../motion/transition';
 
@@ -18,7 +17,7 @@ export function Motion() {
   useEffect(() => {
     if (started) return;
     started = true;
-    startScroll(); startBoards(); startPage(); mountPage();
+    startScroll(); startPage(); mountPage();
   }, []);
 
   useEffect(() => {
@@ -26,18 +25,18 @@ export function Motion() {
       const a = (e.target as Element).closest?.('a');
       if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
       const raw = a.getAttribute('href') ?? '';
-      if (raw === '#main' || !/^[/#]/.test(raw)) return;
+      if ((raw === '#main' && a.className === 'skip-link') || !/^[/#]/.test(raw)) return;
       e.preventDefault();
       closeMenu();
       const url = new URL(a.href, location.href);
       if (url.pathname === location.pathname) {
-        if (url.hash) { toId(url.hash.slice(1)); history.replaceState(history.state, '', url.hash); } else toTop(true);
+        if (url.hash && url.hash !== '#main') { toId(url.hash.slice(1)); history.replaceState(history.state, '', url.hash); } else toTop(true);
         return;
       }
       if (going.current !== null) return;
       going.current = url.hash.slice(1);
       router.prefetch(url.pathname);
-      await cover();
+      await cover(a.dataset.tone);
       unmountPage();
       router.push(url.pathname + url.hash, { scroll: false });
     };

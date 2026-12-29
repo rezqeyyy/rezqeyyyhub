@@ -1,19 +1,11 @@
 # Design notes
 
-**Idea.** Rizqi Asan Masika has 5, 4 and 6 letters. So do VIDEO, CODE and DESIGN, the three things he does. Every letter on the site has two sides.
-**Metaphor.** Two-sided letter tiles, from the turned and mirrored letters of his 2025 portfolio.
-**Signature.** The hero board: scroll or point, and the name turns over into the work (`src/motion/board.ts`).
-**Motion verb.** Turn over: a spring a hair past flat, then settle. Letters, cards, labels, page changes.
-**Screenshot.** The name in black, with I, S and I in colour: those three letters are the same on both sides.
+**Idea.** A cartoon Asan jumps, waves and holds up his work. No real photo of him is used on the page.
+**Reference.** Asan asked for a site like joseadrianbuctuanon.dev. Followed closely: dark ground, one accent, stepped capitals with small shapes, a big 3D character over the first screen, words on a wave, a sentence that flies in, tiles with a white panel, sliding rows of covers, a filter with a list, a huge email. Not copied: his character, dog, drawings, logo, font, colours and words.
 
-**Rejected.** (A) A site drawn in the air by hand tracking, after his Canvas project: strong, but it hides the work behind a gimmick. (B) His hands framing the viewport: any photographer could use it.
-
-**Palette.** The four section colours of the 2025 portfolio: video #fec01f, code #ff6510, design #0049ff, about #6235ff. Ink #0a0a0b, ground #e9eaec.
-**Type.** Archivo at width 125 for display and board letters (redrawn to fill each tile, own slab I), Archivo normal for text.
-**Grid.** The word is the grid: Code has 4 columns, Demos and Video 5, Design 6. Work hangs under the letters.
-**Case pages.** Front (what you see) and Back (how it works).
-**Idle.** One word of the name turns over, is read, and turns back. Video stills cut to the next one (with a pause button).
-**Demos.** Five, one per project, all made of turning tiles: tampered tiles (Real or AI), a voting forest (IHSG), a bending spine (AppSco), a call threshold (Keeva, with its real limits), and the real screening rule of DeLISA. The toys never pose as the real model.
-**Footer.** The visitor's own name becomes the third row.
-**Covers without screenshots.** APPSCO turns to SPINAL, REAL to FAKE, IHSG to OPEN, KEEVA to LEAVE, DELISA to MOTHER.
-**Reduced motion.** Nothing moves by itself, hovers switch sides instantly.
+**Character.** Modelled in code and rendered in Blender for this site: swept-back black hair, sunglasses on the head, white shirt, tie, red bead bracelet. His sidekick is Kopi Kap, the mascot from Asan's own KMIPN VI project.
+**How he moves.** `Actor.tsx` shows a still picture first, then plays a small video on a canvas. The video holds colour on top and transparency below, because browsers don't agree on see-through video. On phones he holds still while the page scrolls.
+**Palette.** Ground #101011, white #f5f3ef, accent #ffd02b. Indigo and red only on the character, his things and the demos.
+**Type.** Plus Jakarta Sans, a typeface first made for the city of Jakarta.
+**Phones.** Nothing is pinned, scrolling is native, the rows of covers can be swiped.
+**Reduced motion.** Still pictures, no flying words. There is also a pause button on the first screen.

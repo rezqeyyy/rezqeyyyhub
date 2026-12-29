@@ -1,18 +1,25 @@
-// The page change: the 5, 4, 6 tiles of the name close over the screen, then open on the new page.
+// The page change: the shape of the next page grows from the middle, then closes to the centre line.
 import { gsap } from 'gsap';
 import { lenis, reduced } from './engine';
 
-const tiles = '#curtain i';
-export const cover = () => {
+const el = '#curtain';
+const GROW: Record<string, [string, string]> = {
+  code: ['inset(50% 50% 50% 50%)', 'inset(0% 0% 0% 0%)'],
+  design: ['circle(0% at 50% 50%)', 'circle(75% at 50% 50%)'],
+  video: ['polygon(50% 50%, 50% 50%, 50% 50%)', 'polygon(-60% -140%, 260% 50%, -60% 240%)'],
+};
+export const cover = (tone = 'design') => {
   lenis?.stop();
+  const [from, to] = GROW[tone] ?? GROW.design;
+  document.querySelector<HTMLElement>(el)!.dataset.tone = tone;
   return reduced()
-    ? gsap.fromTo('#curtain', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 })
-    : gsap.timeline().set('#curtain', { autoAlpha: 1 }).fromTo(tiles, { rotateY: -90 }, { rotateY: 0, duration: 0.42, ease: 'power3.out', stagger: { each: 0.018, from: 'random' } });
+    ? gsap.fromTo(el, { autoAlpha: 0, clipPath: 'none' }, { autoAlpha: 1, duration: 0.15 })
+    : gsap.fromTo(el, { autoAlpha: 1, clipPath: from }, { clipPath: to, duration: 0.55, ease: 'power3.inOut' });
 };
 export const open = () => {
   lenis?.start();
   lenis?.resize();
   return reduced()
-    ? gsap.to('#curtain', { autoAlpha: 0, duration: 0.15 })
-    : gsap.timeline().to(tiles, { rotateY: 90, duration: 0.4, ease: 'power3.in', stagger: { each: 0.018, from: 'random' } }).set('#curtain', { autoAlpha: 0 });
+    ? gsap.to(el, { autoAlpha: 0, duration: 0.15 })
+    : gsap.timeline().set(el, { clipPath: 'inset(0% 0% 0% 0%)' }).to(el, { clipPath: 'inset(0% 50% 0% 50%)', duration: 0.55, ease: 'power3.inOut' }).set(el, { autoAlpha: 0 });
 };

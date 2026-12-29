@@ -1,25 +1,17 @@
 # Rizqi Asan Masika, portfolio
 
-![The name Rizqi Asan Masika in huge letters, three of them turned over in colour](public/og.png)
+![A 3D cartoon of Asan jumping next to the words I code it, I draw it, I make it move](public/og.png)
 
-My full name has fifteen letters. Turn them over and they spell what I do:
-
-| Front | Back |
-| ------ | ------ |
-| RIZQI | VIDEO |
-| ASAN | CODE |
-| MASIKA | DESIGN |
-
-The whole site is built on that idea. Letters, project covers, buttons and page changes all have two sides.
+I code it, I draw it, I make it move. The guy jumping on the front page is a cartoon version of me. The coffee cup is Kopi Kap, a mascot I designed for a student competition.
 
 **Live site:** coming soon
 
 ## What's inside
 
-- **18 projects** in code and design, each with its own page: the front (what you see) and the back (how it works)
+- **18 projects** in code and design, each with its own page: what you see and how it works
 - **5 small demos** you can play with in the browser
 - **5 edited videos**, shown as stills that cut from one to the next
-- **A contact board** that spells the visitor's own name
+- **A cartoon me** in eight poses, who greets you by name at the bottom of the page
 
 ## The demos
 
@@ -38,13 +30,52 @@ The demos explain an idea. They don't call the real models, and they are not med
 - [Next.js](https://nextjs.org) (App Router, static export), React and TypeScript
 - [GSAP](https://gsap.com) for the motion and [Lenis](https://github.com/darkroomengineering/lenis) for smooth scrolling
 - Plain CSS, no UI framework
-- [Archivo](https://fonts.google.com/specimen/Archivo), with the big letters redrawn as SVG to fill each tile
+- [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans)
+- [Blender](https://www.blender.org) for the 3D character and covers
+
+## Run it
+
+You need Node.js 20.9 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+| Command | What it does |
+| ------ | ------ |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Writes the finished site to `out/` |
+| `npm start` | Serves the finished site from `out/` |
+| `npm run images` | Resizes the pictures in `art/` for the web |
+
+## Where things are
+
+```
+art/                    original pictures
+public/                 fonts, icons, resized pictures and the two character loops
+scripts/images.mjs      picture resizing
+src/
+  app/                  pages, styles, sitemap and 404
+  components/           page sections, cards and shapes
+  components/play/      the five demos
+  data/site.ts          every text and project
+  motion/               scrolling, video stills and page changes
+```
+
+**To change a text or add a project,** edit `src/data/site.ts`.
+
+**To add a picture,** put a PNG in `art/work/`, run `npm run images`, then use its file name in `site.ts`.
+
+The design decisions are written down in [DESIGN.md](DESIGN.md).
 
 ## Accessibility
 
 - Works with a keyboard and has a skip link
 - Respects the reduced motion setting: nothing moves by itself
-- The video stills have a pause button
+- The hero and the video stills have pause buttons
 
 ## Credits
 

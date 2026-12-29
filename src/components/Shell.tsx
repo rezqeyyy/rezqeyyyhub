@@ -1,33 +1,26 @@
-// Everything that survives a page change: letters, header, menu, footer, the transition tiles.
-import glyphs from '../data/glyphs.json';
-import { site } from '../data/site';
+// Everything that survives a page change: header, menu, footer, the transition shape.
+import type { Stamp as StampName } from '../data/site';
 import { Contact } from './Contact';
-import { Tile } from './ui';
+import { Face } from './Face';
+import { Stamp, Tile } from './ui';
 
-const NAV = [['Demos', 'demos', 'code'], ['Code', 'code', 'code'], ['Design', 'design', 'design'], ['Video', 'video', 'video'], ['About', 'about', 'about']];
-const sprite = Object.entries(glyphs).map(([cut, set]) => Object.entries(set).map(([c, d]) => `<path id="${cut}-${c}" d="${d}"/>`).join('')).join('');
+const NAV: [string, string, StampName][] = [['Work', '/#work', 'square'], ['Demos', '/#demos', 'play'], ['Video', '/#video', 'half'], ['About', '/#about', 'spark'], ['Contact', '#contact', 'ball']];
 
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <svg className="sprite" aria-hidden="true" width="0" height="0"><defs dangerouslySetInnerHTML={{ __html: sprite }} /></svg>
-      <header className="top">
-        <Tile href="/" className="top__name">{site.name}</Tile>
-        <nav className="top__nav" aria-label="Main">
-          {NAV.map(([label, id, tone]) => <Tile key={id} href={`/#${id}`} tone={tone} data-nav={id}>{label}</Tile>)}
-        </nav>
-        <button className="top__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-      </header>
-      <nav id="menu" className="menu" aria-label="Menu" hidden>
-        {NAV.map(([label, id, tone]) => <a key={id} href={`/#${id}`} data-tone={tone} data-id={id}><span>{label}</span></a>)}
-      </nav>
+      <header className="top"><div className="top__in">
+        <Face />
+        <a href="/" className="top__name" aria-label="Asan Masika, front page">asan<b>.</b><span>masika</span></a>
+        <nav className="top__nav" aria-label="Main">{NAV.slice(0, 4).map(([l, h]) => <a key={l} href={h} data-nav={h.slice(2)}>{l}</a>)}</nav>
+        <Tile href="#contact" className="btn--accent top__cta">Write to me</Tile>
+        <button className="top__menu" type="button" aria-expanded="false" aria-controls="menu"><span className="sr-only">Menu</span><i /><i /></button>
+      </div></header>
+      <nav id="menu" className="menu" aria-label="Menu" hidden>{NAV.map(([l, h, s]) => <a key={l} href={h}><span>{l}</span><Stamp name={s} /></a>)}</nav>
       {children}
       <Contact />
-      <div id="curtain" aria-hidden="true">
-        {[5, 4, 6].map((n, r) => <div key={n} style={{ '--n': n } as React.CSSProperties} data-tone={['video', 'code', 'design'][r]}>{Array.from({ length: n }, (_, i) => <i key={i} />)}</div>)}
-      </div>
-      <p className="sr-only" aria-live="polite" id="live" />
+      <div id="curtain" aria-hidden="true" />
     </>
   );
 }

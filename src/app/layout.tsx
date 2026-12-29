@@ -5,7 +5,7 @@ import { site } from '../data/site';
 import './globals.css';
 
 const title = `${site.name} | ${site.role}`;
-const og = { url: '/og.png', width: 1200, height: 630, alt: 'The name Rizqi Asan Masika in large letters, three of them turned over in colour' };
+const og = { url: '/og.png', width: 1200, height: 630, alt: 'A 3D cartoon of Asan jumping next to the words I code it, I draw it, I make it move' };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description: site.description, images: [og] },
   icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
 };
-export const viewport: Viewport = { themeColor: '#e9eaec' };
+export const viewport: Viewport = { themeColor: '#101011' };
 
 const flags = `document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')`;
 const jsonLd = {
@@ -29,8 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/fonts/archivo-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/archivo-wide.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: flags }} />
       </head>
       <body>
