@@ -33,24 +33,57 @@ function sentence() {
   return () => gsap.ticker.remove(read);
 }
 
-// Words travel along the wave; the two rows of covers slide against each other.
+// Words travel along the wave, and the two rows of covers move by themselves. A row waits under the pointer,
+// can be pulled sideways, and speeds up a little while the page scrolls.
 function moving() {
   if (reduced()) return;
-  const text = document.querySelector<SVGTextPathElement>('[data-wave] textPath'), belts = [...document.querySelectorAll<HTMLElement>('[data-belt]')];
-  const one = text ? (text.parentNode as SVGTextElement).getComputedTextLength() / 5 : 0;
+  const text = document.querySelector<SVGTextPathElement>('[data-wave] textPath');
+  let one = text ? (text.parentNode as SVGTextElement).getComputedTextLength() / 5 : 1;
+  document.fonts.ready.then(() => { if (text?.isConnected) one = (text.parentNode as SVGTextElement).getComputedTextLength() / 5; });
+  const belts = [...document.querySelectorAll<HTMLElement>('[data-belt]')].map((el) => belt(el));
   let x = 0;
   const tick = (_: number, delta: number) => {
     if (text && !/still|menu-on/.test(document.documentElement.className)) {
       const r = text.ownerSVGElement!.getBoundingClientRect();
       if (r.top < innerHeight && r.bottom > 0) { x = (x + Math.min(delta, 50) * 0.055) % one; text.setAttribute('startOffset', String(-x)); }
     }
-    if (innerWidth > 767) belts.forEach((b) => {
-      const r = b.getBoundingClientRect();
-      if (r.top < innerHeight && r.bottom > 0) b.style.setProperty('--p', ((innerHeight - r.top) / (innerHeight + r.height)).toFixed(4));
-    });
+    const scrolled = Math.min(Math.abs(scrollY - y), 60), off = /still|menu-on/.test(document.documentElement.className); y = scrollY;
+    belts.forEach((b) => b.step(Math.min(delta, 50), scrolled, off));
   };
+  let y = scrollY;
   gsap.ticker.add(tick);
-  return () => gsap.ticker.remove(tick);
+  return () => { gsap.ticker.remove(tick); belts.forEach((b) => b.stop()); };
+}
+
+function belt(el: HTMLElement) {
+  const row = el.querySelector<HTMLElement>('.belt__in')!, [a, b] = [...row.children] as HTMLElement[], way = Number(el.dataset.belt);
+  let width = b.offsetLeft - a.offsetLeft, x = way > 0 ? -width / 3 : 0, speed = 1, over = false, held = false, from = 0, last = 0, pulled = 0, throwing = 0;
+  const size = new ResizeObserver(() => { width = b.offsetLeft - a.offsetLeft; });
+  size.observe(a);
+  const down = (e: PointerEvent) => { if (e.button) return; held = true; from = last = e.clientX; pulled = throwing = 0; };
+  const move = (e: PointerEvent) => {
+    if (!held) return;
+    const d = e.clientX - last; last = e.clientX; pulled = Math.max(pulled, Math.abs(e.clientX - from));
+    if (pulled > 6 && !el.hasPointerCapture(e.pointerId)) el.setPointerCapture(e.pointerId);
+    x += d; throwing = d;
+  };
+  const up = () => { held = false; };
+  const click = (e: MouseEvent) => { if (pulled > 6) { e.preventDefault(); e.stopPropagation(); } pulled = 0; }; // a pull is not a press
+  const enter = (e: PointerEvent) => { over = e.pointerType === 'mouse'; }, leave = () => { over = false; };
+  const on: [string, (e: never) => void][] = [['pointerdown', down], ['pointermove', move], ['pointerup', up], ['pointercancel', up], ['pointerenter', enter], ['pointerleave', leave]];
+  on.forEach(([n, f]) => el.addEventListener(n, f as EventListener));
+  el.addEventListener('click', click, true);
+  return {
+    step(ms: number, scrolled: number, off: boolean) {
+      const r = el.getBoundingClientRect();
+      if (r.top > innerHeight || r.bottom < 0 || !width) return;
+      speed += ((over || held || off ? 0 : 1) - speed) * Math.min(1, ms / 220);
+      if (!held) { x += way * speed * (ms * 0.045 + scrolled * 0.35) + throwing; throwing *= 0.93; if (Math.abs(throwing) < 0.1) throwing = 0; }
+      x = -((((-x) % width) + width) % width);
+      row.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+    },
+    stop() { size.disconnect(); on.forEach(([n, f]) => el.removeEventListener(n, f as EventListener)); el.removeEventListener('click', click, true); row.style.transform = ''; },
+  };
 }
 
 // The things around him drift a little with the pointer.

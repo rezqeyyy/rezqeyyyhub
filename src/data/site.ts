@@ -28,7 +28,7 @@ export type Project = {
 export const site = {
   name: 'Rizqi Asan Masika',
   role: 'Code, design and video',
-  url: 'https://rizqi-asan-masika.vercel.app',
+  url: 'https://rezqeyyyhub.vercel.app',
   description:
     'Rizqi Asan Masika studies informatics between Jakarta and Malaysia. He builds apps and AI tools, designs interfaces and brands, and edits video.',
   email: 'rizqiasanmm@gmail.com',
@@ -248,13 +248,13 @@ export const groups: Record<Exclude<Pick, 'all'>, string[]> = {
 };
 
 export type Stamp = 'square' | 'ball' | 'play' | 'burst' | 'pin' | 'dots' | 'half' | 'spark';
-export const makes: { id: string; icon: Stamp; title: string; text: string; tools: string[]; pose: string; alt: string; go: string; pick?: Pick }[] = [
-  { id: 'mobile', icon: 'square', title: 'Mobile apps', text: 'AppSco looks at a photo of a back, Petopia sells pet supplies and Trash Tracker finds the nearest trash bank.', tools: ['Flutter', 'Go', 'Maps'], pose: 'phone', alt: 'Cartoon Asan showing a phone', go: 'See the apps', pick: 'mobile' },
-  { id: 'web', icon: 'half', title: 'Web apps', text: 'Dashboards, shops and back offices, from a health screening site to a barbershop.', tools: ['Next.js', 'Laravel', 'PHP', 'PostgreSQL'], pose: 'code', alt: 'Cartoon Asan sitting with a laptop on his knees', go: 'See the web apps', pick: 'web' },
-  { id: 'ai', icon: 'burst', title: 'AI models', text: 'Models that look for a crooked spine, a fake picture, tomorrow’s stock index or a customer who is about to leave.', tools: ['Python', 'XGBoost', 'YOLOv8', 'ONNX'], pose: 'ai', alt: 'Cartoon Asan with a magnifying glass', go: 'See the AI work', pick: 'ai' },
-  { id: 'interface', icon: 'ball', title: 'App design', text: 'Screens for a mood diary, a study game and a coffee seller on wheels.', tools: ['Figma', 'Prototypes'], pose: 'design', alt: 'Cartoon Asan winking, leaning on a giant pencil', go: 'See the screens', pick: 'interface' },
-  { id: 'graphics', icon: 'pin', title: 'Brand and graphics', text: 'Logos, posters and event posts. One of them became the coffee cup you keep seeing here.', tools: ['Illustrator', 'Print', 'Social media'], pose: 'brand', alt: 'Cartoon Asan holding up Kopi Kap, the coffee cup mascot', go: 'See the graphics', pick: 'graphics' },
-  { id: 'video', icon: 'play', title: 'Video', text: 'Short films, reports and openers, from school projects to a conference in Jakarta.', tools: ['Premiere Pro'], pose: 'video', alt: 'Cartoon Asan with a clapperboard, surprised', go: 'See the videos' },
+export const makes: { id: string; icon: Stamp; title: string; short: string; text: string; tools: string[]; pose: string; alt: string; go: string; pick?: Pick }[] = [
+  { id: 'mobile', icon: 'square', title: 'Mobile apps', short: 'Apps for your phone, designed and built.', text: 'AppSco looks at a photo of a back, Petopia sells pet supplies and Trash Tracker finds the nearest trash bank. I do the screens first, then the app itself.', tools: ['Flutter', 'Go', 'Maps'], pose: 'phone', alt: 'Cartoon Asan showing a phone', go: 'See the apps', pick: 'mobile' },
+  { id: 'web', icon: 'half', title: 'Web apps', short: 'Dashboards, shops and back offices.', text: 'Dashboards, shops and back offices, from a health screening site to a barbershop.', tools: ['Next.js', 'Laravel', 'PHP', 'PostgreSQL'], pose: 'code', alt: 'Cartoon Asan sitting with a laptop on his knees', go: 'See the web apps', pick: 'web' },
+  { id: 'ai', icon: 'burst', title: 'AI models', short: 'Models that look, guess and warn.', text: 'Models that look for a crooked spine, a fake picture, tomorrow’s stock index or a customer who is about to leave.', tools: ['Python', 'XGBoost', 'YOLOv8', 'ONNX'], pose: 'ai', alt: 'Cartoon Asan with a magnifying glass', go: 'See the AI work', pick: 'ai' },
+  { id: 'interface', icon: 'ball', title: 'App design', short: 'Screens you can tap before any code exists.', text: 'Screens for a mood diary, a study game and a coffee seller on wheels.', tools: ['Figma', 'Prototypes'], pose: 'design', alt: 'Cartoon Asan winking, leaning on a giant pencil', go: 'See the screens', pick: 'interface' },
+  { id: 'graphics', icon: 'pin', title: 'Brand and graphics', short: 'Logos, posters and a coffee cup with a face.', text: 'Logos, posters and event posts. One of them became the coffee cup you keep seeing here.', tools: ['Illustrator', 'Print', 'Social media'], pose: 'brand', alt: 'Cartoon Asan holding up Kopi Kap, the coffee cup mascot', go: 'See the graphics', pick: 'graphics' },
+  { id: 'video', icon: 'play', title: 'Video', short: 'Short films, reports and openers.', text: 'Short films, reports and openers, from school projects to a conference in Jakarta.', tools: ['Premiere Pro'], pose: 'video', alt: 'Cartoon Asan with a clapperboard, surprised', go: 'See the videos' },
 ];
 
 export const videos = [
@@ -279,6 +279,10 @@ export const offline = {
     { title: 'Valorant', text: 'A tactical shooter: five against five, and every angle counts.', stamp: 'ball' as Stamp },
     { title: 'Ghost of Tsushima', text: 'A samurai adventure on an island where the wind shows you the way.', stamp: 'half' as Stamp },
   ],
+  songs: [ // they take turns when About opens
+    { title: 'Fine Today', by: 'Ardhito Pramono', uri: 'spotify:track:6EviFqpmuvHfQaExMKmt0A', href: 'https://open.spotify.com/track/6EviFqpmuvHfQaExMKmt0A' },
+    { title: 'Karolina', by: 'Sore', uri: 'spotify:track:4zU458ZW1MrDIi3AQ0h3Wt', href: 'https://open.spotify.com/track/4zU458ZW1MrDIi3AQ0h3Wt' },
+  ],
   spotify: { href: 'https://open.spotify.com/user/n8ipi2zxxbrrc49rphfkdjah4', logo: '' }, // logo: put the official Spotify logo in public/ and write its path here, like '/spotify.svg'
 };
 
@@ -298,3 +302,12 @@ export const about = {
     { head: 'Design and video', list: ['Figma', 'Illustrator', 'Premiere Pro'] },
   ],
 };
+
+// The five demos, as short as they get.
+export const TABS: { id: Demo; slug: string; title: string; text: string }[] = [
+  { id: 'spot', slug: 'real-or-ai', title: 'Real or AI', text: 'Find the fake parts' },
+  { id: 'trees', slug: 'ihsg', title: 'IHSG', text: 'Guess the opening' },
+  { id: 'spine', slug: 'appsco', title: 'AppSco', text: 'Bend a spine' },
+  { id: 'churn', slug: 'keeva', title: 'Keeva', text: 'Keep customers' },
+  { id: 'screening', slug: 'delisa', title: 'DeLISA', text: 'Check the rule' },
+];

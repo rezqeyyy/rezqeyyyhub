@@ -37,10 +37,10 @@ export function Hero() {
       <div className="hero__fig" data-depth="14"><Actor name="hero" eager alt="A 3D cartoon of Asan jumping: black swept-back hair, sunglasses on his head, white shirt, flying yellow tie" sizes="(max-width: 767px) 100vw, 54vw" /></div>
       <div className="prop prop--cup" data-depth="34"><Pic name="prop-cup" alt="" sizes="16vw" /></div>
       <div className="prop prop--pencil" data-depth="-18"><Pic name="prop-pencil" alt="" sizes="12vw" /></div>
-      <a className="badge" href="/inquire/" aria-label="Open to internships ✳ AI and software ✳">
+      <a className="badge" href="/inquire/" aria-label="Open to internships, AI and software">
         <svg viewBox="0 0 200 200" aria-hidden="true">
           <defs><path id="ring" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0" /></defs>
-          <g className="badge__ring"><text><textPath href="#ring" textLength="494">Open to internships ✳ AI and software ✳ </textPath></text></g>
+          <circle className="badge__bg" cx="100" cy="100" r="99" /><g className="badge__ring"><text><textPath href="#ring" textLength="494">{'Open to internships \uE000 AI and software \uE000 '}</textPath></text></g>
           <path className="badge__mid" d="M100 48l26 7 19 19 7 26-7 26-19 19-26 7-26-7-19-19-7-26 7-26 19-19z" /><path className="badge__arrow" d="M84 116l32-32M90 84h26v26" />
         </svg>
       </a>

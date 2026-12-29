@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import type { Demo } from '../../data/site';
+import { TABS, type Demo } from '../../data/site';
 import { Tile } from '../ui';
 import { Churn } from './Churn';
 import { Screening } from './Screening';
@@ -11,13 +11,6 @@ import { Trees } from './Trees';
 const DEMOS = { spot: Spot, trees: Trees, spine: Spine, churn: Churn, screening: Screening };
 export function Play({ demo }: { demo: Demo }) { const D = DEMOS[demo]; return <D />; }
 
-const TABS: { id: Demo; slug: string; title: string; text: string }[] = [
-  { id: 'spot', slug: 'real-or-ai', title: 'Real or AI', text: 'Find the fake parts' },
-  { id: 'trees', slug: 'ihsg', title: 'IHSG', text: 'Guess the opening' },
-  { id: 'spine', slug: 'appsco', title: 'AppSco', text: 'Bend a spine' },
-  { id: 'churn', slug: 'keeva', title: 'Keeva', text: 'Keep customers' },
-  { id: 'screening', slug: 'delisa', title: 'DeLISA', text: 'Check the rule' },
-];
 
 /** Home: five tabs, the open one is the widest. */
 export function PlayTabs() {

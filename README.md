@@ -1,98 +1,70 @@
-# Rizqi Asan Masika, portfolio
+# Hi, I'm Asan
 
 ![A 3D cartoon of Asan jumping next to the words I code it, I draw it, I make it move](public/og.png)
 
-I code it, I draw it, I make it move. The guy jumping on the front page is a cartoon version of me. The coffee cup is Kopi Kap, a mascot I designed for a student competition.
+This is my portfolio. You can see it here: **[rezqeyyyhub.vercel.app](https://rezqeyyyhub.vercel.app)**
 
-**Live site:** coming soon
+I'm Rizqi Asan Masika, an informatics student from Jakarta who also studies in Malaysia. I build apps, train AI models, draw and edit video. I wanted one place for all of it, and a page of screenshots felt boring, so I turned myself into a 3D cartoon and let him show you around.
 
-## Pages
+You don't need to know anything about code to look around. Open the link and click whatever looks fun.
 
-| Page | What's there |
-| ------ | ------ |
-| `/` | The short version |
-| `/work` | 18 projects with a filter, each with its own page, and stills from 5 video edits |
-| `/capabilities` | What I make, with projects that show it |
-| `/about` | My story, tools, hobbies and Endang, my cat |
-| `/labs` | 5 small demos you can play with |
-| `/inquire` | A letter in four steps. It opens your own mail app, nothing is stored |
+## What you'll find
 
-While a page loads, I chase Endang, my cat, across the screen.
+- **My work.** 18 projects, some made alone and many made in teams. Each one has its own page with what it does and how it works.
+- **Labs.** Five small toys to play with. You can hunt for the parts of a picture that were faked, or bend a spine and watch the angle change.
+- **About me.** My story so far, the games I play and two songs I love. One of them starts when you open the page, and there's a button to stop it.
+- **Endang.** My cat, half American Curl and half Munchkin. I chase her on the loading screen and I never catch her.
+- **Inquire.** A short form that turns into an email to me. Nothing you type is saved on the site.
 
-## The demos
+Try opening the menu and moving your mouse. My face follows it.
 
-| Project | What it is | Try it |
-| ------ | ------ | ------ |
-| **Real or AI** | Detects AI-generated pictures | Find the three tiles that were tampered with |
-| **IHSG** | Estimates the opening value of the Jakarta stock index | Move the markets and let 40 trees vote |
-| **AppSco** | Estimates scoliosis risk from a photo | Bend a spine and watch the angle |
-| **Keeva** | Predicts which customers are about to leave | Choose when to pick up the phone |
-| **DeLISA** | Screens pregnant women in Depok for preeclampsia | Turn over risk factors and see the rule decide |
+## The projects behind the toys
 
-The demos explain an idea. They don't call the real models, and they are not medical or financial advice.
+**Real or AI** tells you whether a picture was made by AI. **AppSco**, my thesis, estimates scoliosis risk from a photo of someone's back. **DeLISA** helps health workers in Depok check pregnant women for preeclampsia. **Keeva** predicts which customers are about to leave, and **IHSG** estimates where the Jakarta stock index will open.
 
-## Built with
+The toys only explain the idea. They don't run the real models, so please don't use them for medical or money decisions.
 
-- [Next.js](https://nextjs.org) (App Router, static export), React and TypeScript
-- [GSAP](https://gsap.com) for the motion and [Lenis](https://github.com/darkroomengineering/lenis) for smooth scrolling
-- Plain CSS, no UI framework
-- [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans)
-- [Blender](https://www.blender.org) for the 3D character and covers
+## Want to run it yourself?
 
-## Run it
-
-You need Node.js 20.9 or newer.
+You need [Node.js](https://nodejs.org) 20.9 or newer. Download this project, open a terminal in its folder and type:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3000.
+Then open http://localhost:3000 in your browser. That's all.
+
+<details>
+<summary>For developers</summary>
+
+It's a [Next.js](https://nextjs.org) site in TypeScript, exported as plain files. [GSAP](https://gsap.com) moves things, [Lenis](https://github.com/darkroomengineering/lenis) smooths the scrolling on computers, and the styling is ordinary CSS. The character was made in [Blender](https://www.blender.org).
 
 | Command | What it does |
 | ------ | ------ |
-| `npm run dev` | Starts the development server |
+| `npm run dev` | Starts it on your computer |
 | `npm run build` | Writes the finished site to `out/` |
-| `npm start` | Serves the finished site from `out/` |
+| `npm start` | Serves `out/` |
 | `npm run images` | Resizes the pictures in `art/` for the web |
 
-## Where things are
+Where to change things:
 
-```
-art/                    original pictures
-public/                 fonts, icons, resized pictures and the character loops
-scripts/images.mjs      picture resizing
-src/
-  app/                  pages, styles, sitemap and 404
-  components/           page sections, cards and shapes
-  components/play/      the five demos
-  data/site.ts          every text and project
-  motion/               scrolling, video stills and page changes
-```
+- Text, projects, songs and links: `src/data/site.ts`
+- Pictures: put a PNG in `art/work/`, run `npm run images`, then use its file name in `site.ts`
+- Pages and styles: `src/app/`
+- Sections and the five toys: `src/components/`
+- Movement: `src/motion/`
 
-**To change a text or add a project,** edit `src/data/site.ts`.
+[DESIGN.md](DESIGN.md) explains why it looks the way it does. The site works with a keyboard, and if your device is set to reduce motion, it keeps still.
 
-**To add the official Spotify logo,** fill in `offline.spotify.logo` in the same file.
+</details>
 
-**To add a picture,** put a PNG in `art/work/`, run `npm run images`, then use its file name in `site.ts`.
+## Thank you
 
-The design decisions are written down in [DESIGN.md](DESIGN.md).
+To everyone I made these projects with. Your names are on the project pages.
 
-## Accessibility
+You're welcome to read the code and learn from it. Please don't reuse my name, my pictures or the projects as your own.
 
-- Works with a keyboard and has a skip link
-- Respects the reduced motion setting: nothing moves by itself
-- The hero and the video stills have pause buttons
+## Say hi
 
-## Credits
-
-Several projects were made in teams. Teammates are named on the project pages.
-
-The code is here to read and learn from. Please don't reuse my name, photos or project content.
-
-## Contact
-
-Rizqi Asan Masika, informatics student from Jakarta, studying in Malaysia.
-
-[rizqiasanmm@gmail.com](mailto:rizqiasanmm@gmail.com) · [github.com/rezqeyyy](https://github.com/rezqeyyy)
+[rizqiasanmm@gmail.com](mailto:rizqiasanmm@gmail.com) or [github.com/rezqeyyy](https://github.com/rezqeyyy). I'm looking for an internship in AI or software, so if you know of one, I'd love to hear from you.

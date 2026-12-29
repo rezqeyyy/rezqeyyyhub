@@ -1,5 +1,5 @@
 'use client';
-// Two rows of covers that slide against each other while you scroll, and the full grid with its filter.
+// Two rows of covers that move on their own in opposite directions, and the full grid with its filter.
 import { useEffect, useState } from 'react';
 import { groups, projects, type Pick } from '../data/site';
 import { Arrow, Cover, css } from './ui';
@@ -16,14 +16,14 @@ export function Belts() {
     <>
       {[ONE, TWO].map((row, r) => ( // the Work page holds the same links, so these stay out of the tab order
         <div className={`belt belt--${r}`} key={r} data-belt={r ? 1 : -1} aria-hidden="true">
-          <div className="belt__in">
+          <div className="belt__in">{[0, 1].map((copy) => <div className="belt__set" key={copy}>
             {row.map((p) => (
-              <a key={p.slug} className="card" href={`/work/${p.slug}/`} tabIndex={-1}>
+              <a key={p.slug} className="card" href={`/work/${p.slug}/`} tabIndex={-1} draggable={false}>
                 <Cover p={p} sizes={r ? '(max-width: 767px) 70vw, 32vw' : '(max-width: 767px) 84vw, 48vw'} />
                 <span className="card__over"><strong>{p.title}</strong><span>{p.line}</span><em>{p.kind}</em></span><span className="card__go"><Arrow /></span>
               </a>
             ))}
-          </div>
+          </div>)}</div>
         </div>
       ))}
     </>

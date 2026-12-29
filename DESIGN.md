@@ -7,10 +7,13 @@
 **How he moves.** `Actor.tsx` shows a still picture first, then plays a small video on a canvas. The video holds colour on top and transparency below, because browsers don't agree on see-through video. On phones he holds still while the page scrolls.
 **Palette.** Ground #101011, white #f5f3ef, accent #ffd02b. Indigo and red only on the character, his things and the demos.
 **Type.** Plus Jakarta Sans, a typeface first made for the city of Jakarta.
-**Phones.** Nothing is pinned, scrolling is native, the rows of covers can be swiped.
+**Phones.** Nothing is pinned, scrolling is native, the rows of covers move by themselves and can be swiped.
 **Reduced motion.** Still pictures, no flying words. There is also a pause button on the first screen.
 
-**Pages.** Home is the short version. Work, Capabilities, About, Labs and Inquire hold the rest.
+**Pages.** Home only teases, in the order of the reference: who he is, numbers, who it was for, what he makes, tools, work, labs, contact. One or two lines each, with a link. Work, Capabilities, About, Labs and Inquire hold the detail.
 **Loading.** Asan chases his own cat, Endang: American Curl and Munchkin, so curled ears and short legs. The bar follows fonts, pictures and the page itself, at most 2.4 seconds. Between pages the same chase crosses a yellow curtain.
 **Menu.** 77 pictures of his face, 11 directions by 7. He follows the pointer, or the finger on a touch screen (15 pictures). Upright screens put the words on top and give him the rest.
 **Hobbies.** Games are named in text only: no game art or logos. The Spotify button has a slot for the official logo (`offline.spotify.logo`).
+**Music.** Fine Today and Karolina play in the official Spotify player (`Tunes.tsx`). Opening About starts one, the next visit starts the other. A round button stops it, and after that it stays off. Songs are never copied into this project.
+**Hands.** Four fingers and a thumb, three bones each, with palm pads and nails. He always holds things with a real grip, thumb on the other side.
+**One shape for every phone.** The petal between words is a glyph in `marks.woff2`. Star signs from the keyboard become emoji on an iPhone, so don't use them.

@@ -6,7 +6,7 @@ import { css, Pic, Tile } from './ui';
 
 const REASONS = ['An internship', 'A freelance project', 'Building something together', 'A question about a project', 'Something else'];
 const STEPS = ['Reason', 'Message', 'You', 'Check'];
-const POSES = [['about', 'Cartoon Asan framing you with his fingers'], ['code', 'Cartoon Asan typing on his laptop'], ['phone', 'Cartoon Asan pointing at his phone'], ['design', 'Cartoon Asan winking']];
+const POSES = [['about', 'Cartoon Asan giving a thumbs up'], ['code', 'Cartoon Asan typing on his laptop'], ['phone', 'Cartoon Asan pointing at his phone'], ['design', 'Cartoon Asan winking']];
 
 export function Inquire() {
   const [step, setStep] = useState(0);

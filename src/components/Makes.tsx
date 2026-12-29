@@ -17,7 +17,7 @@ export function Makes() {
       <div className="makes__panel" id="makes-panel" key={m.id} aria-live="polite">
         <span className="makes__icon"><Stamp name={m.icon} /></span>
         <h3>{m.title}</h3>
-        <p>{m.text}</p>
+        <p>{m.short}</p>
         <ul>{m.tools.map((t) => <li key={t}>{t}</li>)}</ul>
         <Tile href="/work/" className="btn--ink" onClick={() => { if (m.pick) wanted.pick = m.pick; }}>{m.go}</Tile>
         <Pic name={`asan-${m.pose}`} alt={m.alt} sizes="(max-width: 767px) 60vw, 26vw" />

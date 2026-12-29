@@ -1,4 +1,5 @@
 // The five inner pages. The front page lives in Home.tsx, project pages in Case.tsx.
+import { Tunes } from './Tunes';
 import { about, groups, makes, offline, projects, videos } from '../data/site';
 import { Inquire } from './Inquire';
 import { Play } from './play';
@@ -70,7 +71,7 @@ export function AboutPage() {
       <Head title="About me">From Jakarta, studying in Malaysia, usually somewhere between a sketch and a terminal.</Head>
       <section className="band frame band--first me" aria-label="Who I am">
         <div className="me__card">
-          <Pic name="asan-about" alt="Cartoon Asan making a picture frame with his fingers" sizes="(max-width: 767px) 90vw, 38vw" />
+          <Pic name="asan-about" alt="Cartoon Asan giving a thumbs up" sizes="(max-width: 767px) 90vw, 38vw" />
           <ul><li>From Jakarta</li><li>Studying in Malaysia</li><li>Open to internships</li></ul>
         </div>
         <div className="me__text">
@@ -101,7 +102,8 @@ export function AboutPage() {
           <article className="off__music">
             <Loop name="music" alt="Cartoon Asan nodding along with headphones on and his eyes closed" width={560} height={680} />
             <h3>I listen to music</h3>
-            <p>Curious what is on? Have a look.</p>
+            <p>Two of my favourites:</p>
+            <Tunes />
             <a className="spot-btn" href={offline.spotify.href}>{offline.spotify.logo ? <img src={offline.spotify.logo} alt="" width={26} height={26} /> : <Stamp name="play" />}<span>My profile on Spotify</span><Arrow /></a>
           </article>
           <article className="off__cat">
@@ -122,7 +124,7 @@ const LABS = ['real-or-ai', 'ihsg', 'appsco', 'keeva', 'delisa'].map((s) => proj
 export function Labs() {
   return (
     <main id="main" tabIndex={-1} data-page="labs">
-      <Head title="Labs" pose="ai" alt="Cartoon Asan looking through a magnifying glass">Five toys that explain an idea behind a real project. Press everything. They never call the real models.</Head>
+      <Head title="Labs" pose="ai" alt="Cartoon Asan looking at you through a magnifying glass, one eye huge">Five toys that explain an idea behind a real project. Press everything. They never call the real models.</Head>
       {LABS.map((p, i) => (
         <section className={`band frame lab${i ? '' : ' band--first'}`} key={p.slug} id={`lab-${p.slug}`} aria-labelledby={`h-${p.slug}`}>
           <div className="split"><Title id={`h-${p.slug}`}>{p.title}</Title><Tile href={`/work/${p.slug}/`}>Read about the project</Tile></div>
